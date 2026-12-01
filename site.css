@@ -47,10 +47,17 @@ footer { border-top:1px solid var(--line); padding:24px 0 40px; color:var(--mute
 footer a { color:var(--muted); margin-right:16px; }
 /* Thumb-sized tap targets (44 px tall) for the header and footer links, 7 Nov 2026 (board QA). */
 nav .links a, footer a { display:inline-block; padding:12px 0; line-height:20px; }
-/* Social profile icons (2 Dec 2026): one colour, 44 px tap target, name in aria-label and title. */
-footer a.soc { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; padding:0; margin:0 2px; vertical-align:middle; color:var(--muted); border-radius:10px; }
-footer a.soc:hover, footer a.soc:focus-visible { color:var(--ink); background:var(--card); }
-footer a.soc svg { width:22px; height:22px; display:block; }
+/* Social profile icons (2 Dec 2026, Rajbir: "big and colourful"): each site's own brand colour, 36 px icon, 52 px tap target. X and TikTok are black (white in dark mode). */
+footer a.soc { display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; padding:0; margin:0 4px 0 0; vertical-align:middle; border-radius:12px; transition:transform .15s ease, background .15s ease; }
+footer a.soc svg { width:36px; height:36px; display:block; }
+footer a.soc[title="Facebook"] { color:#0866FF; }
+footer a.soc[title="LinkedIn"] { color:#0A66C2; }
+footer a.soc[title="YouTube"] { color:#FF0000; }
+footer a.soc[title="X"], footer a.soc[title="TikTok"] { color:#000; }
+footer a.soc[title="Reddit"] { color:#FF4500; }
+@media (prefers-color-scheme: dark) { footer a.soc[title="X"], footer a.soc[title="TikTok"] { color:#fff; } }
+footer a.soc:hover, footer a.soc:focus-visible { background:var(--card); transform:scale(1.08); }
+@media (prefers-reduced-motion: reduce) { footer a.soc { transition:none; } footer a.soc:hover { transform:none; } }
 
 .links a.open { background:var(--brand); color:#fff; padding:8px 14px; border-radius:10px; font-weight:700; text-decoration:none; }
 .hero .soon { font-size:15px; margin:12px 0 14px; opacity:.9; }
