@@ -29,7 +29,7 @@ FOOT = '''  <footer>
   </footer>'''
 CTA = f'''  <section class="cta">
     <div><b>Get Wayaroo on the App Store or Google Play, or use it in your browser.</b><br><span class="note">Free, no account, 20 languages. For iPhone, iPad and Android.</span></div>
-    <span class="ctabtns"><a class="badge" href="{STORE}">Download on the App Store</a><a class="badge" href="{PLAY}">Get it on Google Play</a><a class="badge alt" href="{APP}">Open in your browser</a></span>
+    <span class="ctabtns"><a class="badge" href="{STORE}">Download on the App Store</a><a class="badge" href="{PLAY}">Get it on Google Play</a><a class="webbadge" href="{APP}" aria-label="Open Wayaroo in your browser: free, no download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 8.5h18.4M2.8 15.5h18.4"/></svg><span><small>Free · no download</small><b>Open in your browser</b></span></a></span>
   </section>'''
 
 
@@ -195,7 +195,7 @@ JA_FOOT = '''  <footer>
   </footer>'''
 JA_CTA = f'''  <section class="cta">
     <div><b>App Store または Google Play で Wayaroo を入手するか、ブラウザでご利用ください。</b><br><span class="note">無料、アカウント不要、20言語対応（日本語を含む）。iPhone・iPad・Android 用です。</span></div>
-    <span class="ctabtns"><a class="badge" href="{STORE}">App Store からダウンロード</a><a class="badge" href="{PLAY}">Google Play で手に入れよう</a><a class="badge alt" href="{APP}">ブラウザで開く</a></span>
+    <span class="ctabtns"><a class="badge" href="{STORE}">App Store からダウンロード</a><a class="badge" href="{PLAY}">Google Play で手に入れよう</a><a class="webbadge" href="{APP}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 8.5h18.4M2.8 15.5h18.4"/></svg><span><b>ブラウザで開く</b></span></a></span>
   </section>'''
 JA_SEE = "車両をタップすると、系統、行き先、次の停留所、そして事業者が予測を送っている場合は遅れが表示されます。"
 
@@ -290,7 +290,7 @@ ZH_FOOT = """  <footer>
   </footer>"""
 ZH_CTA = f"""  <section class="cta">
     <div><b>在 App Store 或 Google Play 下载 Wayaroo，或在浏览器中使用。</b><br><span class="note">免费，无需注册账户，支持20种语言（含中文）。适用于 iPhone、iPad 和 Android。</span></div>
-    <span class="ctabtns"><a class="badge" href="{STORE}">在 App Store 下载</a><a class="badge" href="{PLAY}">在 Google Play 下载</a><a class="badge alt" href="{APP}">在浏览器中打开</a></span>
+    <span class="ctabtns"><a class="badge" href="{STORE}">在 App Store 下载</a><a class="badge" href="{PLAY}">在 Google Play 下载</a><a class="webbadge" href="{APP}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 8.5h18.4M2.8 15.5h18.4"/></svg><span><b>在浏览器中打开</b></span></a></span>
   </section>"""
 ZH_SEE = "点击车辆，即可查看线路、开往哪里、接下来的站点，以及运营方提供预测时的晚点情况。"
 _MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], 1)}
@@ -510,7 +510,7 @@ def city_page_tr(c, key):
   </footer>'''
     cta = f'''  <section class="cta">
     <div><b>{E(w["cta_b"])}</b><br><span class="note">{E(w["cta_note"])}</span></div>
-    <span class="ctabtns"><a class="badge" href="{STORE}">{E(w["cta_store"])}</a><a class="badge" href="{PLAY}">{E(w["cta_play"])}</a><a class="badge alt" href="{APP}">{E(w["cta_web"])}</a></span>
+    <span class="ctabtns"><a class="badge" href="{STORE}">{E(w["cta_store"])}</a><a class="badge" href="{PLAY}">{E(w["cta_play"])}</a><a class="webbadge" href="{APP}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 8.5h18.4M2.8 15.5h18.4"/></svg><span><b>{E(w["cta_web"])}</b></span></a></span>
   </section>'''
     sentence = E(w["sentence"]).format(snap=E(z["snap"]), name=E(z["name"]), total=nn(total), listed=listed)
     body = f"""

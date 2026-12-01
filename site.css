@@ -119,3 +119,12 @@ a.store[hidden] { display:none; }
 .promises{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 16px;font-weight:600}
 .promises li::before{content:"✓ ";color:#0f766e;font-weight:800}
 .step{display:block;font-weight:800;color:#0f766e;text-transform:uppercase;font-size:12px;letter-spacing:.06em;margin-bottom:6px}
+/* "Open in your browser" as a badge like the App Store and Google Play ones (2 Dec 2026, Rajbir: "make open in your
+   browser: free button better"): same height, black, a globe, a small line and a big line. */
+a.webbadge { display:inline-flex; align-items:center; gap:10px; height:48px; box-sizing:border-box; padding:0 16px 0 12px; border-radius:10px; border:1px solid #a6a6a6; background:#000; color:#fff; text-decoration:none; line-height:1.1; vertical-align:middle; white-space:nowrap; transition:background .15s ease; }
+a.webbadge svg { width:26px; height:26px; flex:none; }
+a.webbadge span { display:flex; flex-direction:column; align-items:flex-start; }
+a.webbadge small { font-size:10px; font-weight:500; letter-spacing:.05em; text-transform:uppercase; opacity:.85; }
+a.webbadge b { font-size:17px; font-weight:600; }
+a.webbadge:hover { background:#1f2937; }
+a.webbadge:focus-visible { outline:3px solid var(--sun); outline-offset:3px; }
