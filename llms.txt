@@ -1,6 +1,6 @@
 # Wayaroo
 
-> Wayaroo is a free map app for Australia from Ozrsym Pty Ltd (Melbourne). It puts live public transport, trip planning with fares, turn-by-turn directions with safety warnings, fuel prices, weather and public toilets on one map, in 20 languages, with no account. The iPhone and iPad app is on the App Store (https://apps.apple.com/au/app/wayaroo-maps-transport/id6831237478, free). The Android app is on Google Play (https://play.google.com/store/apps/details?id=com.wayaroo.app, free). The web app is at https://app.wayaroo.com/ (free, no download).
+> Wayaroo is a free map app from Ozrsym Pty Ltd (Melbourne), made first for Australia, with live public transport also in open-data cities worldwide (for example Edmonton, Halifax and Kumamoto). It puts live public transport, trip planning with fares, turn-by-turn directions with safety warnings, fuel prices, weather and public toilets on one map, in 20 languages, with no account. The iPhone and iPad app is on the App Store (https://apps.apple.com/au/app/wayaroo-maps-transport/id6831237478, free). The Android app is on Google Play (https://play.google.com/store/apps/details?id=com.wayaroo.app, free). The web app is at https://app.wayaroo.com/ (free, no download).
 
 ## What it does
 - Live buses, trains, trams and ferries on the map: Melbourne and regional Victoria (Transport Victoria feed), Sydney and NSW (Transport for NSW feeds, Sydney Ferries included), Brisbane, the Gold Coast, the Sunshine Coast and Cairns (Translink feed), Adelaide (Adelaide Metro feed), Canberra (Transport Canberra feed), and about 390 operators in 13 other countries (operators' open GTFS feeds; a vehicle's mode comes from the operator's timetable). Not live: Perth (timetable times only), Hobart, Darwin, New Zealand. Shows delay, next stops, "usually late" and "often full" at this time, nearest stops and wharves with next departures.
@@ -51,3 +51,6 @@
 - Price: free. No account. Settings stay on the phone.
 - No pop-ups or banners while driving or navigating.
 - Every data source is credited and used under a commercial-friendly licence.
+
+## Related project by the same publisher
+- [Sri Gurudwara Sahib Ji (gurudwara.online)](https://gurudwara.online/): a free virtual 3D gurdwara in the browser.
