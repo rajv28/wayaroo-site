@@ -137,6 +137,7 @@ def city_page(c):
     extras = "".join(f"\n    <li>{x}</li>" for x in c["extras"])
     faq = "".join(f"\n    <details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in c["faq"])
     others = " · ".join(f'<a href="{o["slug"]}.html">{E(o["name"])}</a>' for o in CITIES if o["slug"] != c["slug"])
+    more = f"\n  <p>{c['more']}</p>\n" if c.get("more") else ""  # a city's own links to guides (HTML, written in cities_data.py)
     body = f'''
   <p class="note"><a href="index.html">Wayaroo</a> › <a href="cities.html">Cities</a> › {E(c["name"])}{lang_links(c)}</p>
   <section class="feature{'' if has_img else ' solo'}">
@@ -166,7 +167,7 @@ def city_page(c):
     <h2>Questions people ask</h2>{faq}
     <details><summary>Is Wayaroo free?</summary><p>Yes. Wayaroo is free and needs no account. Your settings stay on your phone.</p></details>
   </section>
-
+{more}
 {CTA}
 
   <p>Other cities: {others} · <a href="cities.html">all cities</a></p>

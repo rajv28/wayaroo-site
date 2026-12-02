@@ -33,7 +33,7 @@
 - [Fuel prices and when to fill up](https://wayaroo.com/fuel-prices.html)
 - [Driving: directions and warnings](https://wayaroo.com/driving.html)
 - [Caravan, motorhome and truck: the route checked for low bridges](https://wayaroo.com/caravan-truck.html)
-- [Public toilets](https://wayaroo.com/public-toilets.html)
+- [Public toilets](https://wayaroo.com/public-toilets.html), with lists by city (address and opening hours of each toilet): [Darwin](https://wayaroo.com/public-toilets-darwin.html), [Hobart](https://wayaroo.com/public-toilets-hobart.html), [Launceston](https://wayaroo.com/public-toilets-launceston.html), [Ballarat](https://wayaroo.com/public-toilets-ballarat.html), [Melbourne](https://wayaroo.com/public-toilets-melbourne.html), [Sydney](https://wayaroo.com/public-toilets-sydney.html), [Brisbane](https://wayaroo.com/public-toilets-brisbane.html), [Perth](https://wayaroo.com/public-toilets-perth.html), [Adelaide](https://wayaroo.com/public-toilets-adelaide.html), [Canberra](https://wayaroo.com/public-toilets-canberra.html)
 - [Run, walk and ride tracker](https://wayaroo.com/run-walk-ride-tracker.html)
 - [Budget tracker that stays on the phone](https://wayaroo.com/budget-tracker.html)
 - [Explore space: the planets today, spacecraft, asteroids, tonight's sky, Earth now, robots on Mars, rocket launches](https://wayaroo.com/space.html)
@@ -47,6 +47,7 @@
 - Android: [Wayaroo: Live Transit & Maps on Google Play](https://play.google.com/store/apps/details?id=com.wayaroo.app) (free).
 
 ## Facts
+- Name: Wayaroo, spelled W-A-Y-A-R-O-O. It is not "wallaroo" (an Australian animal, and the town of Wallaroo in South Australia). Website: https://wayaroo.com/
 - Publisher: Ozrsym Pty Ltd, Victoria, Australia. Contact: support@wayaroo.com
 - Price: free. No account. Settings stay on the phone.
 - No pop-ups or banners while driving or navigating.

@@ -19,12 +19,83 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Public toilets near me: every toilet in Australia on one map",
-  "url": "https://wayaroo.com/public-toilets.html",
-  "isPartOf": { "@id": "https://wayaroo.com/#website" },
-  "about": { "@id": "https://wayaroo.com/#app" },
-  "inLanguage": "en-AU"
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Public toilets near me: every toilet in Australia on one map",
+      "url": "https://wayaroo.com/public-toilets.html",
+      "isPartOf": {
+        "@id": "https://wayaroo.com/#website"
+      },
+      "about": {
+        "@id": "https://wayaroo.com/#app"
+      },
+      "inLanguage": "en-AU",
+      "dateModified": "2026-12-02"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Wayaroo",
+          "item": "https://wayaroo.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Public toilets",
+          "item": "https://wayaroo.com/public-toilets.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I find a public toilet near me that is open now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open Wayaroo and turn on the Public toilets layer, or type toilets in the search box. Each toilet's card says if it is open now, from its opening hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a public toilet map of Australia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Australian Government publishes the National Public Toilet Map, with more than 20,000 toilets. Wayaroo shows those toilets on its map with their opening hours, and adds customer toilets in shops, libraries and service stations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the map show accessible toilets and baby change rooms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Accessible toilets are marked. The card also shows an MLAK lock, a baby change table, showers and parking, where the National Public Toilet Map records them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work outside Australia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Outside Australia, Wayaroo shows toilets from OpenStreetMap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the toilet map free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Wayaroo is free and needs no account."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <meta name="google-adsense-account" content="ca-pub-6318067996201537">
@@ -69,8 +140,21 @@
     <li><b>Baby change</b> rooms are recorded where councils report them; shopping centres and libraries usually have one.</li>
   </ul>
 
+  <h2>Public toilets by city</h2>
+  <p>Lists of public toilets near the city centre, with the address and opening hours of each one:</p>
+  <p><a href="public-toilets-darwin.html">Darwin</a> · <a href="public-toilets-hobart.html">Hobart</a> · <a href="public-toilets-launceston.html">Launceston</a> · <a href="public-toilets-ballarat.html">Ballarat</a> · <a href="public-toilets-melbourne.html">Melbourne</a> · <a href="public-toilets-sydney.html">Sydney</a> · <a href="public-toilets-brisbane.html">Brisbane</a> · <a href="public-toilets-perth.html">Perth</a> · <a href="public-toilets-adelaide.html">Adelaide</a> · <a href="public-toilets-canberra.html">Canberra</a></p>
+
   <h2>Good to know</h2>
   <p>The National Public Toilet Map is maintained by the Australian Government with councils and is updated regularly, but toilets close for maintenance and hours change. If one is wrong, email us and we'll pass it on. Community centres and libraries in Victoria are shown as likely toilets from Vicmap data.</p>
+
+  <section class="faq">
+    <h2>Questions people ask</h2>
+    <details><summary>How do I find a public toilet near me that is open now?</summary><p>Open Wayaroo and turn on the Public toilets layer, or type toilets in the search box. Each toilet's card says if it is open now, from its opening hours.</p></details>
+    <details><summary>Is there a public toilet map of Australia?</summary><p>Yes. The Australian Government publishes the National Public Toilet Map, with more than 20,000 toilets. Wayaroo shows those toilets on its map with their opening hours, and adds customer toilets in shops, libraries and service stations.</p></details>
+    <details><summary>Does the map show accessible toilets and baby change rooms?</summary><p>Yes. Accessible toilets are marked. The card also shows an MLAK lock, a baby change table, showers and parking, where the National Public Toilet Map records them.</p></details>
+    <details><summary>Does it work outside Australia?</summary><p>Yes. Outside Australia, Wayaroo shows toilets from OpenStreetMap.</p></details>
+    <details><summary>Is the toilet map free?</summary><p>Yes. Wayaroo is free and needs no account.</p></details>
+  </section>
 
   <section class="cta">
     <div><b>Get Wayaroo on the App Store or Google Play, or use it in your browser.</b><br><span class="note">Free, no account, 20 languages. For iPhone, iPad and Android.</span></div>
@@ -86,6 +170,6 @@
     <p>© 2026 Ozrsym Pty Ltd</p>
   </footer>
 </div>
-<script src="stores.js?v=202611201" defer></script>
+<script src="stores.js?v=202612022" defer></script>
 </body>
 </html>

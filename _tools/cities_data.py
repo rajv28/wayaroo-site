@@ -12,7 +12,7 @@ PLAY = "https://play.google.com/store/apps/details?id=com.wayaroo.app"
 CITIES = [
     dict(
         slug="melbourne", name="Melbourne", region="Victoria", view=(144.9655, -37.8150, 13.6),
-        title="Melbourne live train, tram and bus map | Wayaroo",
+        title="Melbourne live train, tram and bus tracker map | Wayaroo",
         desc="See Melbourne's trains, trams and buses move on a live map: where your ride is now, how late it is and the next departures at your stop. Free, no account.",
         h1="Melbourne trains, trams and buses, live on one map",
         lede="Wayaroo shows the trains, trams and buses of Melbourne moving on the map, from Transport Victoria's own live feed. Tap one to see where it is going, how late it is and its next stops.",
@@ -30,11 +30,13 @@ CITIES = [
             "<b>Thunderstorm asthma.</b> From October to December, Wayaroo shows the official risk for your district.",
         ],
         faq=[
-            ("Is there a live map of Melbourne trams?", "Yes. Wayaroo shows Melbourne's trams, trains and buses moving on one map. It is free and needs no account. Open it in a browser or get the iPhone app."),
+            ("Is there a live map of Melbourne trams?", "Yes. Wayaroo shows Melbourne's trams, trains and buses moving on one map. It is free and needs no account. Open it in a browser or get the app for iPhone or Android."),
             ("How do I see when the next tram comes?", "Open the For you tab. Your nearest stops are at the top, with the next departures at each stop in minutes. Tap a departure to follow that tram on the map."),
             ("Does Wayaroo show the Myki fare?", "Yes. In Victoria the trip planner shows the Myki fare for each trip, full and concession. It also shows the fare rule now in force."),
+            ("Is there a live train tracker for Melbourne and Victoria?", "Yes. Wayaroo shows Melbourne's trains moving on the map, with how late each one is and its next stops. The same feed covers regional Victoria, for example Geelong, Ballarat and Bendigo."),
             ("Where does the data come from?", "From Transport Victoria's open live feed (CC BY 4.0). Positions are usually less than a minute old. They can be late or wrong, so always check the sign at the stop."),
         ],
+        more='Driving in the city centre? Read <a href="hook-turns.html">how to do a hook turn</a>. In spring, check the <a href="thunderstorm-asthma.html">thunderstorm asthma forecast</a>. Need a toilet in the city? See the <a href="public-toilets-melbourne.html">public toilets in Melbourne</a>.',
         zh=dict(
             name="墨尔本",
             title="墨尔本实时火车、电车和公交地图 | Wayaroo",
@@ -213,8 +215,8 @@ CITIES = [
     ),
     dict(
         slug="adelaide", name="Adelaide", region="South Australia", view=(138.5990, -34.9230, 13.6),
-        title="Adelaide live bus, train and tram map | Wayaroo",
-        desc="See Adelaide's buses, trains and trams move on a live map, with the next departures at your stop. Free, no account.",
+        title="Adelaide Metro live map: bus, train and tram tracker | Wayaroo",
+        desc="Track Adelaide Metro buses, trains and trams on a live map, with real-time arrivals and the next departures at your stop. Free, no account.",
         h1="Adelaide buses, trains and trams, live on one map",
         lede="Wayaroo shows the buses, trains and trams of Adelaide moving on the map, from Adelaide Metro's open live feed. Tap one to see its route, where it is going and its next stops.",
         counts=[("buses", 631), ("trains", 24), ("trams", 19)],
@@ -232,8 +234,12 @@ CITIES = [
         faq=[
             ("Is there a live bus tracker for Adelaide?", "Yes. Wayaroo shows Adelaide's buses, trains and trams moving on one map. It is free and needs no account."),
             ("Does it show when my bus comes?", "Yes. Open the For you tab to see your nearest stops with the next departures."),
+            ("Can I see real-time arrivals for Adelaide Metro?", "Yes. Tap a stop, or open the For you tab, to see the next departures. A live time comes from Adelaide Metro's feed. A time from the timetable only is marked \"timetable times (not live)\"."),
+            ("Does it show Adelaide's trains and trams, or only buses?", "All three. On Friday 13 November 2026 at 9:00 am (Melbourne time), the map showed 631 buses, 24 trains and 19 trams from Adelaide Metro's feed."),
+            ("Is there an Adelaide trip planner in Wayaroo?", "For a trip by car, bike or on foot, yes. Trip plans by public transport are in Victoria and New South Wales only, for now. In Adelaide, Wayaroo shows the live vehicles and the next departures at each stop."),
             ("Where does the data come from?", "From Adelaide Metro's open live feed. Wayaroo is independent and Adelaide Metro does not endorse it. Always check the sign at the stop."),
         ],
+        more='Need a toilet in the city? See the <a href="public-toilets-adelaide.html">public toilets in Adelaide</a>, with opening hours.',
         zh=dict(
             name="阿德莱德",
             title="阿德莱德实时公交、火车和电车地图 | Wayaroo",
@@ -390,7 +396,7 @@ CITIES = [
             "<b>How late, stop by stop.</b> The next stops show the predicted time from the bus company's own data.",
         ],
         faq=[
-            ("Is there a live bus map of Kumamoto?", "Yes. Wayaroo shows the buses of four Kumamoto bus companies moving on one map. It is free and needs no account. Open it in a browser or get the iPhone app."),
+            ("Is there a live bus map of Kumamoto?", "Yes. Wayaroo shows the buses of four Kumamoto bus companies moving on one map. It is free and needs no account. Open it in a browser or get the app for iPhone or Android."),
             ("Can I see how late my bus is?", "Yes. Tap the bus. Wayaroo shows its next stops with the predicted times from the bus company's data."),
             ("Where does the data come from?", "From the open data that Kumamoto City Bus, Sanko Bus, Kumamoto Electric Railway Bus and Kumamoto Bus publish. Wayaroo is independent and the bus companies do not endorse it. Always check the sign at the stop."),
         ],
@@ -435,7 +441,7 @@ CITIES = [
             "<b>In Japanese.</b> Wayaroo works in Japanese (日本語) and 19 other languages. Line and stop names show as the operators write them.",
         ],
         faq=[
-            ("Is there a live tram map of Toyama?", "Yes. Wayaroo shows Toyama's trams moving on a map, with Toyama City's Maidohaya buses. It is free and needs no account. Open it in a browser or get the iPhone app."),
+            ("Is there a live tram map of Toyama?", "Yes. Wayaroo shows Toyama's trams moving on a map, with Toyama City's Maidohaya buses. It is free and needs no account. Open it in a browser or get the app for iPhone or Android."),
             ("Which tram lines are on the map?", "The City Line, the Toyama Port Line and the Loop Line of Toyama Chihō Railway. When it runs, the Manyosen tram between Takaoka and Imizu is on the map too."),
             ("Where does the data come from?", "From the open data of Toyama Chihō Railway, Toyama City and Manyosen. Wayaroo is independent and the operators do not endorse it. Always check the sign at the stop."),
         ],
@@ -443,8 +449,8 @@ CITIES = [
     dict(
         slug="edmonton", name="Edmonton", region="Alberta, Canada", country="Canada", view=(-113.4938, 53.5461, 12.5),
         snap="Saturday 14 November 2026 at 4:43 pm (Edmonton time)", snap_iso="2026-11-14", snap_day="14 November 2026",
-        title="Edmonton live bus map: ETS buses in real time | Wayaroo",
-        desc="See Edmonton Transit Service (ETS) buses move on a live map, with each bus's next stops and how late it is. Free, no account, in your browser or on iPhone.",
+        title="Edmonton live bus map: ETS bus tracker in real time | Wayaroo",
+        desc="See Edmonton Transit Service (ETS) buses move on a live map, with each bus's next stops and how late it is. Free, no account, in your browser, on iPhone or on Android.",
         h1="Edmonton buses, live on the map",
         lede="Wayaroo shows Edmonton Transit Service (ETS) buses moving on the map, from the City of Edmonton's open live data. Tap a bus to see its route, where it is going, its next stops and how late it is.",
         counts=[("buses", 285)],
@@ -458,8 +464,11 @@ CITIES = [
             "<b>How late, stop by stop.</b> The next stops show the predicted time from ETS's own data.",
         ],
         faq=[
-            ("Is there a live bus map of Edmonton?", "Yes. Wayaroo shows ETS buses moving on a map. It is free and needs no account. Open it in a browser or get the iPhone app."),
+            ("Is there a live bus map of Edmonton?", "Yes. Wayaroo shows ETS buses moving on a map. It is free and needs no account. Open it in a browser or get the app for iPhone or Android."),
             ("Can I see how late my bus is?", "Yes. Tap the bus. Wayaroo shows its next stops with the predicted times from ETS's data."),
+            ("Is there an ETS bus tracker?", "Yes. Wayaroo is a free map that shows where each ETS bus is now, from the City of Edmonton's open live data. Tap a bus to see its route and its next stops."),
+            ("Does it show the ETS LRT?", "Not as live trains, for now. On 14 November 2026 the City of Edmonton's live data had buses only: the LRT trains were not in it."),
+            ("Is there an ETS trip planner in Wayaroo?", "Wayaroo plans a trip in Edmonton by car, bike or on foot. Trip plans by public transport are in the Australian states of Victoria and New South Wales only, for now. For each bus, Wayaroo shows the next stops with the predicted times from ETS's data."),
             ("Where does the data come from?", "From the City of Edmonton's open data. Wayaroo is independent and the City of Edmonton does not endorse it. Always check the sign at the stop."),
         ],
     ),
@@ -481,7 +490,7 @@ CITIES = [
             "<b>How late, stop by stop.</b> The next stops show the predicted time from BC Transit's own data.",
         ],
         faq=[
-            ("Is there a live bus map of Victoria, BC?", "Yes. Wayaroo shows the Victoria Regional Transit System's buses moving on a map. It is free and needs no account. Open it in a browser or get the iPhone app."),
+            ("Is there a live bus map of Victoria, BC?", "Yes. Wayaroo shows the Victoria Regional Transit System's buses moving on a map. It is free and needs no account. Open it in a browser or get the app for iPhone or Android."),
             ("Can I see how late my bus is?", "Yes. Tap the bus. Wayaroo shows its next stops with the predicted times from BC Transit's data."),
             ("Where does the data come from?", "From BC Transit's open data. Wayaroo is independent and BC Transit does not endorse it. Always check the sign at the stop."),
         ],
@@ -490,7 +499,7 @@ CITIES = [
         slug="halifax", name="Halifax", region="Nova Scotia, Canada", country="Canada", view=(-63.5752, 44.6488, 12.5),
         snap="Saturday 14 November 2026 at 7:43 pm (Halifax time)", snap_iso="2026-11-14", snap_day="14 November 2026",
         title="Halifax live bus map: Halifax Transit in real time | Wayaroo",
-        desc="See Halifax Transit buses move on a live map, with each bus's next stops and how late it is. Free, no account, in your browser or on iPhone.",
+        desc="See Halifax Transit buses move on a live map, with each bus's next stops and how late it is. Free, no account, in your browser, on iPhone or on Android.",
         h1="Halifax buses, live on the map",
         lede="Wayaroo shows Halifax Transit buses moving on the map, from Halifax's open live data. Tap a bus to see its route, where it is going, its next stops and how late it is.",
         counts=[("buses", 99)],
@@ -505,7 +514,7 @@ CITIES = [
             "<b>How late, stop by stop.</b> The next stops show the predicted time from Halifax Transit's own data.",
         ],
         faq=[
-            ("Is there a live bus map of Halifax?", "Yes. Wayaroo shows Halifax Transit buses moving on a map. It is free and needs no account. Open it in a browser or get the iPhone app."),
+            ("Is there a live bus map of Halifax?", "Yes. Wayaroo shows Halifax Transit buses moving on a map. It is free and needs no account. Open it in a browser or get the app for iPhone or Android."),
             ("Can I see how late my bus is?", "Yes. Tap the bus. Wayaroo shows its next stops with the predicted times from Halifax Transit's data."),
             ("Where does the data come from?", "From Halifax's open data, under the Open Government Licence – Halifax. Wayaroo is independent and Halifax Transit does not endorse it. Always check the sign at the stop."),
         ],
@@ -552,7 +561,7 @@ CITIES = [
             "<b>The first look.</b> The first time someone opens a place, the stop names can take a minute to come in. After that they show at once.",
         ],
         faq=[
-            ("Is there a live map of Mie Kotsu buses?", "Yes. Wayaroo shows Mie Kotsu buses moving on one map, from Kuwana and Yokkaichi to Ise, Shima and Iga. It is free and needs no account. Open it in a browser or get the iPhone app."),
+            ("Is there a live map of Mie Kotsu buses?", "Yes. Wayaroo shows Mie Kotsu buses moving on one map, from Kuwana and Yokkaichi to Ise, Shima and Iga. It is free and needs no account. Open it in a browser or get the app for iPhone or Android."),
             ("Can I see the buses to Ise Jingu?", "Wayaroo shows the buses of Mie Kotsu's Ise office and Ise City's Okage bus on the map. Tap a bus to see where it is going."),
             ("Where does the data come from?", "From the open data that Mie Kotsu and Ise City publish. Wayaroo is independent and they do not endorse it. Always check the sign at the stop."),
         ],
