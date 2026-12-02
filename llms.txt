@@ -51,6 +51,3 @@
 - Price: free. No account. Settings stay on the phone.
 - No pop-ups or banners while driving or navigating.
 - Every data source is credited and used under a commercial-friendly licence.
-
-## Related project by the same publisher
-- [Sri Gurudwara Sahib Ji (gurudwara.online)](https://gurudwara.online/): a free virtual 3D gurdwara in the browser.
