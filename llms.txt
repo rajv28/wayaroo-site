@@ -26,6 +26,7 @@
 
 ## Pages
 - [Home](https://wayaroo.com/)
+- [What is Wayaroo? Short answers and a fact table](https://wayaroo.com/what-is-wayaroo.html) · full text for AI assistants: https://wayaroo.com/llms-full.txt
 - [Everything Wayaroo does: every layer and feature](https://wayaroo.com/everything.html)
 - [Live public transport](https://wayaroo.com/live-public-transport.html)
 - [Cities with live public transport](https://wayaroo.com/cities.html): [Melbourne](https://wayaroo.com/melbourne.html), [Sydney](https://wayaroo.com/sydney.html), [Brisbane](https://wayaroo.com/brisbane.html), [Gold Coast](https://wayaroo.com/gold-coast.html), [Adelaide](https://wayaroo.com/adelaide.html), [Canberra](https://wayaroo.com/canberra.html), [Cairns](https://wayaroo.com/cairns.html)
