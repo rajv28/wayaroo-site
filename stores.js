@@ -1,4 +1,4 @@
-/* Wayaroo store links (18 Nov 2026, Rajbir: "Based on the system they should get option from the top to download app").
+/* Wayaroo store links (18 Nov 2026): system-aware store ordering and phone top app bar.
    - iPhone and iPad: the App Store badge first, then Google Play; Android: the other way round; a computer: both.
    - On a phone, a bar at the top of the page with the store of that phone (close it with x; it stays closed for 14 days).
    - Under the first store badges, a line to rate Wayaroo in the store (no reward and no "give 5 stars": the store rules).
@@ -28,8 +28,7 @@
   for (var i = 0; i < boxes.length; i++) {
     var b = boxes[i], a = b.querySelector("a.store.ios"), g = b.querySelector("a.store.android");
     if (android && g && a) b.insertBefore(g, b.firstChild);
-    // 20 Nov 2026 (Rajbir: "android download button is missing"): the other store's badge stays in view on a phone too
-    // (a person on an iPhone wants to send the Android link to family). The store of this phone is first.
+    // 20 Nov 2026: keep both store badges visible on a phone so visitors can share the other platform link. The store of this phone is first.
   }
 
   // 2. A line to rate the app, under the first group of store badges
@@ -46,7 +45,7 @@
     host.parentNode.insertBefore(p, host.nextSibling);
   }
 
-  // 3. The bar at the top, on a phone only, in the look of Apple's own Smart App Banner (Rajbir, 18 Nov 2026: "that is good").
+  // 3. The bar at the top, on a phone only, styled like Apple's Smart App Banner.
   // Safari on iPhone and iPad shows Apple's own banner (the apple-itunes-app tag of each page): then this bar is not shown.
   if (!ios && !android) return;
   var safari = ios && /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|FBAN|FBAV|Instagram|Line\/|Snapchat|DuckDuckGo|YaBrowser|Brave/.test(ua);

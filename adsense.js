@@ -1,0 +1,134 @@
+/* Wayaroo website AdSense loader with WebView guard and zero-cookie Europe (EEA/UK/CH) consent bar. */
+(function () {
+  var CLIENT = "ca-pub-6318067996201537";
+  var KEY = "wy_eu_ads";
+  var ua = navigator.userAgent || "";
+  if (
+    (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()) ||
+    /; wv\)|\bWayarooApp\b/i.test(ua)
+  ) {
+    return;
+  }
+
+  var tz = "";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var inEurope =
+    /^(Europe|Arctic)\//.test(tz) ||
+    /^(Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Africa\/Ceuta|Asia\/(Nicosia|Famagusta)|America\/(Cayenne|Guadeloupe|Martinique|Marigot|St_Barthelemy)|Indian\/(Reunion|Mayotte))$/.test(tz);
+
+  var loaded = false;
+  function pushSlots() {
+    var slots = document.querySelectorAll("ins.adsbygoogle");
+    for (var i = 0; i < slots.length; i++) {
+      if (slots[i].dataset.wyInit) continue;
+      slots[i].dataset.wyInit = "1";
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    }
+  }
+
+  function loadAds() {
+    document.documentElement.classList.add("ads-on");
+    if (!loaded) {
+      loaded = true;
+      var s = document.createElement("script");
+      s.async = true;
+      s.crossOrigin = "anonymous";
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + CLIENT;
+      document.head.appendChild(s);
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", pushSlots, { once: true });
+    } else {
+      pushSlots();
+    }
+  }
+
+  function getChoice() {
+    try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; }
+  }
+  function setChoice(v) {
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+  }
+
+  if (!inEurope) {
+    loadAds();
+    return;
+  }
+
+  function showBar() {
+    var old = document.getElementById("wy-eu-consent");
+    if (old) old.remove();
+    var bar = document.createElement("aside");
+    bar.id = "wy-eu-consent";
+    bar.className = "eu-consent";
+    bar.setAttribute("role", "dialog");
+    bar.setAttribute("aria-label", "Cookie and ad choice");
+
+    var p = document.createElement("p");
+    p.appendChild(document.createTextNode("Wayaroo is free. With your permission, Google shows ads and uses cookies on wayaroo.com. "));
+    var a = document.createElement("a");
+    a.href = "privacy.html";
+    a.textContent = "Privacy policy";
+    p.appendChild(a);
+
+    var actions = document.createElement("div");
+    actions.className = "eu-actions";
+
+    var allow = document.createElement("button");
+    allow.type = "button";
+    allow.className = "eu-btn primary";
+    allow.textContent = "Allow Google ads";
+    allow.addEventListener("click", function () {
+      setChoice("allow");
+      bar.remove();
+      loadAds();
+    });
+
+    var deny = document.createElement("button");
+    deny.type = "button";
+    deny.className = "eu-btn";
+    deny.textContent = "No ads";
+    deny.addEventListener("click", function () {
+      var wasLoaded = loaded;
+      setChoice("deny");
+      bar.remove();
+      document.documentElement.classList.remove("ads-on");
+      if (wasLoaded) location.reload();
+    });
+
+    actions.appendChild(allow);
+    actions.appendChild(deny);
+    bar.appendChild(p);
+    bar.appendChild(actions);
+    document.body.appendChild(bar);
+  }
+
+  function addFooterLink() {
+    var foot = document.querySelector("footer");
+    if (!foot || foot.querySelector(".wy-ad-choice")) return;
+    var p = foot.querySelector("p:nth-of-type(2)") || foot.querySelector("p");
+    if (!p) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "footlink wy-ad-choice";
+    btn.textContent = "Ad & cookie choice";
+    btn.addEventListener("click", showBar);
+    p.appendChild(btn);
+  }
+
+  function initEurope() {
+    addFooterLink();
+    var choice = getChoice();
+    if (choice === "allow") {
+      loadAds();
+    } else if (!choice) {
+      showBar();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initEurope, { once: true });
+  } else {
+    initEurope();
+  }
+})();

@@ -139,7 +139,7 @@ def toilet_page(c):
 </body>
 </html>
 '''
-    (ROOT / path).write_text(head(title, desc, path, IMAGE, ld) + body, encoding="utf-8")
+    (ROOT / path).write_text(head(title, desc, path, IMAGE, ld, ads=False, noindex=True) + body, encoding="utf-8")
     return path
 
 

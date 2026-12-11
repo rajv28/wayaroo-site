@@ -1,4 +1,4 @@
-"""The App Store and Google Play links of every page become the official store badges (18 Nov 2026, Rajbir).
+"""The App Store and Google Play links of every page become the official store badges (18 Nov 2026).
 
 The badges are the companies' own files, unchanged (img/badges; downloaded on the Mac by ops/badges/fetch.sh in wayaroo-ios;
 only the clear pixels round the Google badge were cut away). The text of the old link stays as the alt text. Each page also
@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PLAY_LANG = {"zh": "zh-cn", "ja": "ja", "vi": "vi", "hi": "hi", "pa": "pa"}
 SKIP = {"googlea76703ac629521e5.html"}
-VERSION = "202612022"   # change it when site.css or stores.js changes: browsers then load the new files at once
+VERSION = "202612111"   # change it when site.css, stores.js or adsense.js changes: browsers then load the new files at once
 
 LINK = re.compile(r'<a class="badge(?: alt2)?" href="(https://(?:apps\.apple\.com|play\.google\.com)/[^"]+)">([^<]+)</a>')
 
@@ -35,6 +35,7 @@ def badgify(html: str) -> str:
         html = html.replace("</body>", f'<script src="{src}" defer></script>\n</body>', 1)
     html = re.sub(r'href="(/?)site\.css(?:\?v=\d+)?"', lambda m: f'href="{m.group(1)}site.css?v={VERSION}"', html)
     html = re.sub(r'src="(/?)stores\.js(?:\?v=\d+)?"', lambda m: f'src="{m.group(1)}stores.js?v={VERSION}"', html)
+    html = re.sub(r'src="(/?)adsense\.js(?:\?v=\d+)?"', lambda m: f'src="{m.group(1)}adsense.js?v={VERSION}"', html)
     return html
 
 

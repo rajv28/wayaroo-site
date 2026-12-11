@@ -16,7 +16,8 @@ from cities_data import APP, CITIES, FARES_CHECKED, PLAY, SNAP, SNAP_DAY, SNAP_I
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 E = html.escape
-ADS = '<meta name="google-adsense-account" content="ca-pub-6318067996201537">\n<script>/* Google ads load only outside Europe, where they would first need a consent message (privacy.html). */(function(){var z=\'\';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||\'\'}catch(e){}if(/^(Europe|Arctic)\\//.test(z)||/^(Atlantic\\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Africa\\/Ceuta|Asia\\/(Nicosia|Famagusta)|America\\/(Cayenne|Guadeloupe|Martinique|Marigot|St_Barthelemy)|Indian\\/(Reunion|Mayotte))$/.test(z))return;var s=document.createElement(\'script\');s.async=true;s.crossOrigin=\'anonymous\';s.src=\'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6318067996201537\';document.head.appendChild(s)})();</script>'
+ADS = '<meta name="google-adsense-account" content="ca-pub-6318067996201537">\n<script src="adsense.js" async></script>'
+AD_SLOT = '\n  <aside class="adslot" aria-label="Advertisement"><span class="adlabel">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6318067996201537" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>\n'
 NAV = '''  <nav>
     <a class="brand" href="index.html"><img src="icon.svg" alt="">Wayaroo</a>
     <div class="links"><a href="live-public-transport.html">Live transport</a><a href="fuel-prices.html">Fuel</a><a href="driving.html">Driving</a><a href="public-toilets.html">Toilets</a><a href="guides.html">Guides</a><a href="support.html">Support</a><a class="open" href="https://app.wayaroo.com/">Open the app</a></div>
@@ -59,15 +60,17 @@ def og_size(image):
     return '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">' if og_image(image).startswith("img/share-") else ""
 
 
-def head(title, desc, path, image, ld, lang="en-AU", alts=None, nav=None, ads=True):
-    # 20 Nov 2026: AdSense said "Low-value content". The short Japanese and Chinese city pages carry no ads.
-    alt = "".join(f'\n<link rel="alternate" hreflang="{h}" href="https://wayaroo.com/{u}">' for h, u in (alts or []))
+def head(title, desc, path, image, ld, lang="en-AU", alts=None, nav=None, ads=True, noindex=False):
+    # Programmatic and translated city/toilet pages carry noindex and no ads to keep the indexed site high value.
+    alt = "" if noindex else "".join(f'\n<link rel="alternate" hreflang="{h}" href="https://wayaroo.com/{u}">' for h, u in (alts or []))
+    robots = '\n<meta name="robots" content="noindex, follow">' if noindex else ""
+    ad_block = ADS if (ads and not noindex) else ""
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="apple-itunes-app" content="app-id=6831237478">
+<meta name="apple-itunes-app" content="app-id=6831237478">{robots}
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="https://wayaroo.com/{path}">{alt}
@@ -83,7 +86,7 @@ def head(title, desc, path, image, ld, lang="en-AU", alts=None, nav=None, ads=Tr
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=2)}
 </script>
-{ADS if ads else ""}
+{ad_block}
 </head>
 <body>
 <div class="wrap">
@@ -109,6 +112,7 @@ def lang_links(c):
 
 def city_page(c):
     path = f"{c['slug']}.html"
+    is_au = c.get("country", "Australia") == "Australia"
     img = f"img/city-{c['slug']}.jpg"
     has_img = (ROOT / img).exists()
     image = img if has_img else "img/live-melbourne.jpg"
@@ -162,7 +166,7 @@ def city_page(c):
 
   <h2>Plan the trip</h2>
   <p>{E(c["plan"])}</p>{fare}
-
+{AD_SLOT if is_au else ""}
   <section class="faq">
     <h2>Questions people ask</h2>{faq}
     <details><summary>Is Wayaroo free?</summary><p>Yes. Wayaroo is free and needs no account. Your settings stay on your phone.</p></details>
@@ -178,7 +182,7 @@ def city_page(c):
 </body>
 </html>
 '''
-    (ROOT / path).write_text(head(c["title"], c["desc"], path, image, ld, alts=lang_alts(c)) + body, encoding="utf-8")
+    (ROOT / path).write_text(head(c["title"], c["desc"], path, image, ld, alts=None, ads=is_au, noindex=(not is_au)) + body, encoding="utf-8")
     return path
 
 
@@ -273,7 +277,7 @@ def city_page_ja(c):
 </body>
 </html>
 '''
-    (ROOT / path).write_text(head(j["title"], j["desc"], path, image, ld, lang="ja", alts=lang_alts(c), nav=JA_NAV, ads=False) + body, encoding="utf-8")
+    (ROOT / path).write_text(head(j["title"], j["desc"], path, image, ld, lang="ja", alts=None, nav=JA_NAV, ads=False, noindex=True) + body, encoding="utf-8")
     return path
 
 
@@ -376,7 +380,7 @@ def city_page_zh(c):
 </body>
 </html>
 """
-    (ROOT / path).write_text(head(z["title"], z["desc"], path, image, ld, lang="zh-Hans", alts=lang_alts(c), nav=ZH_NAV, ads=False) + body, encoding="utf-8")
+    (ROOT / path).write_text(head(z["title"], z["desc"], path, image, ld, lang="zh-Hans", alts=None, nav=ZH_NAV, ads=False, noindex=True) + body, encoding="utf-8")
     return path
 
 
@@ -554,7 +558,7 @@ def city_page_tr(c, key):
 </body>
 </html>
 """
-    (ROOT / path).write_text(head(z["title"], z["desc"], path, image, ld, lang=hl, alts=lang_alts(c), nav=nav) + body, encoding="utf-8")
+    (ROOT / path).write_text(head(z["title"], z["desc"], path, image, ld, lang=hl, alts=None, nav=nav, ads=False, noindex=True) + body, encoding="utf-8")
     return path
 
 
@@ -611,7 +615,7 @@ def cities_page():
     <li><b>New Zealand:</b> no live positions yet.</li>
   </ul>
   <p class="note">Everywhere in Australia, Wayaroo also gives directions by car, bike or on foot, public toilets, the weather and places near you.</p>
-
+{AD_SLOT}
   <h2>Other countries</h2>
   <p>Outside Australia, Wayaroo reads the open live feeds of about {round(total_world, -1)} transport operators in {len(WORLD)} countries. Wayaroo checks each feed, and shows a city only when its feed sent vehicles in the last two weeks.</p>
   <div class="tablewrap"><table class="facts wide"><thead><tr><th>Country</th><th>Operators</th><th>For example</th></tr></thead><tbody>{world}</tbody></table></div>{far_html}
