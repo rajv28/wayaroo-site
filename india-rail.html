@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>India rail planner · Wayaroo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f6f4;color:#123731;font:16px/1.5 system-ui}main{max-width:760px;margin:auto;padding:24px 16px}a{color:#00685f;text-underline-offset:4px}header{display:flex;justify-content:space-between;align-items:center}header a{font-weight:850;font-size:23px;text-decoration:none}small,header span{color:#47645e}h1{font-size:clamp(30px,6vw,46px);letter-spacing:-.045em;margin:34px 0 14px}h2{font-size:21px;margin:26px 0 8px}form,article{border-radius:18px;background:white;padding:20px;border:1px solid #d2e4df;margin:10px 0}.row,nav{display:flex;gap:12px;align-items:end;flex-wrap:wrap}label{flex:1 1 160px;font-size:14px;font-weight:650}input,select,button,.primary{font:inherit;font-size:16px;border:1px solid #a3beb8;border-radius:11px;padding:12px;background:white;color:inherit;cursor:pointer}input,select{width:100%;margin-top:5px;min-height:48px;cursor:auto}button:hover{background:#def5ea}.primary,.primary:hover{background:#00675e;color:white;font-weight:650;text-decoration:none;display:inline-block}form .row+.row{margin-top:16px}article strong{display:block;font-size:19px}nav a{padding:8px 0}#notice{font-weight:600}#error{color:#9a2a18}#error:empty{margin:0}#summary{overflow-wrap:anywhere}footer{margin-top:24px;border-top:1px solid #c9ddd7;padding-top:12px}
+@media(max-width:530px){label{flex-basis:100%}#swap{margin:-6px 0;padding:7px 14px}form .primary{width:100%}}
+</style>
+<main>
+<header><a href="/">Wayaroo</a><span>INDIA &nbsp; / &nbsp; RAIL</span></header>
+<h1>Find a direct train</h1>
+<form id="search">
+<div class="row">
+<label>From<input id="origin" list="stations" required maxlength="50" value="LDH" autocomplete="off"></label>
+<button id="swap" type="button" aria-label="Swap stations">⇄ Swap</button>
+<label>To<input id="destination" list="stations" required maxlength="50" value="NDLS" autocomplete="off"></label>
+</div>
+<datalist id="stations"></datalist>
+<small>Choose a suggested station or enter an Indian Railways station code.</small>
+<div class="row"><label>Boarding date in India<input id="date" type="date" required></label><button class="primary">Find trains</button></div>
+<p id="error" role="alert"></p>
+</form>
+<section id="results" hidden>
+<h2 id="summary"></h2>
+<p id="notice" role="status"></p>
+<nav><a id="external" class="primary" target="_blank" rel="noopener noreferrer">Check route on RailRadar ↗</a><button id="share">Copy trip link</button></nav>
+<small>Check the date again on external sites. Times shown here are scheduled in IST.</small>
+<label id="sortLabel" hidden>Sort trains by<select id="sort"><option value="leave">Earliest departure</option><option value="reach">Earliest arrival</option><option value="duration">Shortest journey</option></select></label>
+<div id="cards"></div>
+</section>
+<h2>Before you travel</h2>
+<a href="https://www.indianrail.gov.in/enquiry/TBIS/TrainBetweenImportantStations.jsp?locale=en">Check with Indian Railways ↗</a>
+<p>Open RailRadar for these live tools</p>
+<nav><a href="https://railradar.in/">Track a train ↗</a><a href="https://railradar.in/station">Station board ↗</a><a href="https://railradar.in/exceptions">Disruptions ↗</a><a href="https://railradar.in/delay">Delay history ↗</a><a href="https://railradar.in/railradar">Live map ↗</a></nav>
+<footer><small>Wayaroo is independent of Indian Railways and RailRadar. Confirm cancellations and platforms with the operator.</small></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const names={LDH:'Ludhiana Junction',NDLS:'New Delhi',DLI:'Old Delhi',ASR:'Amritsar Junction',UMB:'Ambala Cantt',CDG:'Chandigarh',JUC:'Jalandhar City',NZM:'Hazrat Nizamuddin',ANVT:'Anand Vihar Terminal',MMCT:'Mumbai Central',CSMT:'Mumbai CSMT',HWH:'Howrah Junction',MAS:'Chennai Central',SBC:'KSR Bengaluru',JP:'Jaipur Junction',AGC:'Agra Cantt'}
+for(const [code,name] of Object.entries(names)) el('stations').append(new Option(name,code))
+function resolve(input){
+ const v=input.trim().toUpperCase()
+ const match=Object.keys(names).find(k=>names[k].toUpperCase()===v||names[k].toUpperCase().replace(/ JUNCTION$/,'')===v)
+ return match||(/^[A-Z][A-Z0-9]{0,9}$/.test(v)?v:'')
+}
+const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(new Date())
+const a=el('origin'),b=el('destination'),d=el('date'),notice=el('notice')
+const q=new URLSearchParams(location.search||location.hash.slice(1))
+a.value=q.get('from')??a.value
+b.value=q.get('to')??b.value
+d.min=day()
+d.value=q.get('date')||day()
+let active,rows=[]
+function reset(){
+ active?.abort()
+ el('results').hidden=true
+ el('cards').replaceChildren()
+ el('sortLabel').hidden=true
+ el('error').textContent=''
+ el('share').textContent='Copy trip link'
+ history.replaceState(null,'',location.pathname)
+}
+el('search').oninput=reset
+el('swap').onclick=()=>{[a.value,b.value]=[b.value,a.value];reset()}
+el('share').onclick=async()=>{const url=location.href;try{await navigator.clipboard.writeText(url);el('share').textContent='Link copied'}catch{prompt('Copy your Wayaroo trip link',url)}}
+function render(){
+ const field=el('sort').value
+ el('cards').replaceChildren(...rows.slice().sort((x,y)=>x[field]-y[field]).map(t=>{
+  const card=document.createElement('article'),title=document.createElement('strong'),time=document.createElement('div')
+  title.textContent=t.number+' · '+t.name
+  const days=Math.floor(t.reach/1440)
+  time.textContent=t.departure+' → '+t.arrival+(days?' (+'+days+'d)':'')+' · '+Math.floor(t.duration/60)+'h '+t.duration%60+'m'
+  card.append(title,time)
+  return card
+ }))
+}
+el('sort').onchange=render
+el('search').onsubmit=async e=>{
+ e.preventDefault()
+ reset()
+ const from=resolve(a.value),to=resolve(b.value),date=d.value
+ if(!from||!to||from===to||date<day()||date.length!==10){el('error').textContent='Use two different station codes and a current or future date.';return}
+ const params=new URLSearchParams({from,to,date})
+ history.replaceState(null,'','?'+params)
+ el('summary').textContent=(names[from]||from)+' → '+(names[to]||to)+' · '+date
+ el('external').href='https://railradar.in/between#from='+from.toLowerCase()+'&to='+to.toLowerCase()
+ el('results').hidden=false
+ notice.textContent='Checking timetable…'
+ const controller=active=new AbortController()
+ const timer=setTimeout(()=>controller.abort('timeout'),8000)
+ try{
+  const response=await fetch('/api/india-rail?'+params,{signal:controller.signal})
+  if(controller.signal.aborted)return
+  if(response.status===422){notice.textContent='Station code not recognised. Check both codes.';return}
+  if(!response.ok)throw Error()
+  const data=await response.json()
+  if(controller.signal.aborted)return
+  if(!Array.isArray(data))throw Error()
+  rows=data
+  notice.textContent=rows.length?rows.length+' direct services · Timetable via RailRadar':'No direct trains returned for this date. Try another day.'
+  el('sortLabel').hidden=rows.length<2
+  render()
+ }catch{
+  if(controller===active&&(!controller.signal.aborted||controller.signal.reason==='timeout'))notice.textContent='Timetable unavailable here. Open the route below to check departures.'
+ }finally{clearTimeout(timer)}
+}
+if(q.has('from')&&q.has('to'))el('search').requestSubmit()
+</script>
