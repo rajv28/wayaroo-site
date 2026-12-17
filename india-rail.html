@@ -2,24 +2,34 @@
 <html lang="en-IN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>India rail planner · Wayaroo</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f1f6f4;color:#123731;font:16px/1.5 system-ui}main{max-width:760px;margin:auto;padding:24px 16px}a{color:#00685f;text-underline-offset:4px}header{display:flex;justify-content:space-between;align-items:center}header a{font-weight:850;font-size:23px;text-decoration:none}small,header span{color:#47645e}h1{font-size:clamp(30px,6vw,46px);letter-spacing:-.045em;margin:34px 0 14px}h2{font-size:21px;margin:26px 0 8px}form,article{border-radius:18px;background:white;padding:20px;border:1px solid #d2e4df;margin:10px 0}.row,nav{display:flex;gap:12px;align-items:end;flex-wrap:wrap}label{flex:1 1 160px;font-size:14px;font-weight:650}input,select,button,.primary{font:inherit;font-size:16px;border:1px solid #a3beb8;border-radius:11px;padding:12px;background:white;color:inherit;cursor:pointer}input,select{width:100%;margin-top:5px;min-height:48px;cursor:auto}button:hover{background:#def5ea}.primary,.primary:hover{background:#00675e;color:white;font-weight:650;text-decoration:none;display:inline-block}form .row+.row{margin-top:16px}article strong{display:block;font-size:19px}nav a{padding:8px 0}#notice{font-weight:600}#error{color:#9a2a18}#error:empty{margin:0}#summary{overflow-wrap:anywhere}footer{margin-top:24px;border-top:1px solid #c9ddd7;padding-top:12px}
 @media(max-width:530px){label{flex-basis:100%}#swap{margin:-6px 0;padding:7px 14px}form .primary{width:100%}}
+#canvas{height:350px;margin-top:12px;border-radius:12px;background:#e2ebe8}
+#formation span{display:inline-block;padding:8px;background:#ddf4e9;margin:3px;border-radius:7px}
+#formation strong,#trips b{display:block;margin:10px 0}
+#trips button{margin:8px 0}
+#language{width:auto}
+#transport input{width:auto;min-height:auto}
+#transport label{flex:0 1 auto}
+#transport{margin-top:22px}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
 <main>
 <header><a href="/">Wayaroo</a><span>INDIA &nbsp; / &nbsp; RAIL</span></header>
-<h1>Find a direct train</h1>
+<select id="language" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option><option value="zh">简体中文</option></select>
+<h1 data-word="28">India rail planner</h1>
 <form id="search">
 <div class="row">
-<label>From<input id="origin" list="stations" required maxlength="50" value="LDH" autocomplete="off"></label>
-<button id="swap" type="button" aria-label="Swap stations">⇄ Swap</button>
-<label>To<input id="destination" list="stations" required maxlength="50" value="NDLS" autocomplete="off"></label>
+<label><span data-word="23">From</span><input id="origin" list="stations" required maxlength="50" value="LDH" autocomplete="off"></label>
+<button id="swap" type="button" aria-label="Swap stations" data-word="27">⇄ Swap</button>
+<label><span data-word="24">To</span><input id="destination" list="stations" required maxlength="50" value="NDLS" autocomplete="off"></label>
 </div>
 <datalist id="stations"></datalist>
 <small>Choose a suggested station or enter an Indian Railways station code.</small>
-<div class="row"><label>Boarding date in India<input id="date" type="date" required></label><button class="primary">Find trains</button></div>
+<div class="row"><label><span data-word="25">Boarding date in India</span><input id="date" type="date" required></label><button class="primary" data-word="26">Find trains</button></div>
 <p id="error" role="alert"></p>
 </form>
 <section id="results" hidden>
@@ -28,8 +38,26 @@
 <nav><a id="external" class="primary" target="_blank" rel="noopener noreferrer">Check route on RailRadar ↗</a><button id="share">Copy trip link</button></nav>
 <small>Check the date again on external sites. Times shown here are scheduled in IST.</small>
 <label id="sortLabel" hidden>Sort trains by<select id="sort"><option value="leave">Earliest departure</option><option value="reach">Earliest arrival</option><option value="duration">Shortest journey</option></select></label>
+<p><button id="connect" data-word="4">Find connections</button></p>
+<small data-word="20"></small> <small data-word="30"></small>
+<div id="trips" aria-live="polite"></div>
 <div id="cards"></div>
 </section>
+<h2 data-word="5">Coach order</h2>
+<form id="coachForm">
+<div class="row">
+<label><span data-word="6">Train number</span><input required inputmode="numeric" id="trainNo" pattern="[0-9]{5}" maxlength="5"></label>
+<label><span data-word="7">Boarding station</span><input required list="stations" id="stopCode" pattern="[a-zA-Z][a-zA-Z0-9]{0,9}" placeholder="LDH"></label>
+<button data-word="8">Show coaches</button>
+</div>
+<div id="formation" aria-live="polite"></div>
+<small data-word="19"></small>
+</form>
+<section id="transport"><h2 data-word="0">Live vehicles</h2>
+<div class="row"><button id="toggle">Show map</button>
+<label style="color:#1562c0"><input id="BUS" type="checkbox" checked> <span data-word="1">Bus</span></label>
+<label style="color:#b03714"><input id="TRAIN" type="checkbox" checked> <span data-word="2">Train</span></label></div>
+<div id="canvas" hidden></div><p id="fleet" role="status"></p></section>
 <h2>Before you travel</h2>
 <a href="https://www.indianrail.gov.in/enquiry/TBIS/TrainBetweenImportantStations.jsp?locale=en">Check with Indian Railways ↗</a>
 <p>Open RailRadar for these live tools</p>
@@ -108,3 +136,6 @@ el('search').onsubmit=async e=>{
 }
 if(q.has('from')&&q.has('to'))el('search').requestSubmit()
 </script>
+
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script type="module" src="india-mobility.js"></script>
