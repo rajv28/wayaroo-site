@@ -1,6 +1,7 @@
 /* Wayaroo website AdSense loader with WebView guard and zero-cookie Europe (EEA/UK/CH) consent bar. */
 (function () {
   var CLIENT = "ca-pub-6318067996201537";
+  var SLOT = "1115457180";
   var KEY = "wy_eu_ads";
   var ua = navigator.userAgent || "";
   if (
@@ -21,6 +22,7 @@
     var slots = document.querySelectorAll("ins.adsbygoogle");
     for (var i = 0; i < slots.length; i++) {
       if (slots[i].dataset.wyInit) continue;
+      if (SLOT && !slots[i].getAttribute("data-ad-slot")) slots[i].setAttribute("data-ad-slot", SLOT);
       slots[i].dataset.wyInit = "1";
       try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
     }
