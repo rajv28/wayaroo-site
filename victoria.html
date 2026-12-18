@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victoria public data map | Wayaroo</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui;color:#123633;background:#f5faf8}
+main{display:grid;grid-template-columns:340px 1fr}aside{padding:24px}a{color:#07635b}
+h1{font-size:26px;line-height:1.15;margin:22px 0}select,button{font:inherit;padding:10px;border:1px solid #95bcb6;border-radius:8px;background:white;color:inherit;cursor:pointer}
+select{display:block;width:100%;margin:6px 0 12px}button{padding:7px 10px;font-size:14px}
+#map{height:100dvh;position:sticky;top:0;background:#dceae6}
+#status{font-weight:650;color:#075953}small{display:block;margin:16px 0}
+.leaflet-popup-content{overflow-wrap:anywhere;white-space:pre-line;max-height:220px;overflow:auto}
+@media(max-width:720px){main{display:flex;flex-direction:column}aside{display:contents}header,footer{padding:14px}h1{margin:6px 0;font-size:21px}#map{position:relative;height:54dvh;order:1}footer{order:2}#status{margin:6px 0 0}}
+</style>
+<main><aside><header><a href="./"><strong>← Wayaroo</strong></a>
+<h1>Victoria public data</h1>
+<label>Map layer<select id="layer"></select></label>
+<button id="west">Point Cook</button> <button id="city">Melbourne</button> <button id="retry">Refresh</button>
+<p role="status" id="status">Loading map…</p></header>
+<footer><p id="note"></p>
+<p>Pan or zoom to update. Select a feature for details. Records can lag changes on the ground. Check original sources before making decisions.</p>
+<a id="source" href="https://discover.data.vic.gov.au/">View dataset on DataVic</a>
+<small>Source: State of Victoria, EPA Victoria and Vicmap via DataVic. Selected fields mapped by Wayaroo under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small>
+<a href="https://www.epa.vic.gov.au/check-air-and-water-quality">Live EPA conditions and forecasts ↗</a>
+</footer></aside><div id="map" aria-label="Interactive map of Victoria"></div></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
+<script type="module" src="./victoria.js"></script>
+</html>
