@@ -1,0 +1,9 @@
+# India rail and vehicle layer
+
+Serve india-rail.html and india-mobility.js from the website root. Keep _rail on the server only. GitHub Pages cannot execute these handlers. Run node _rail/server.mjs with Node 20+ and proxy GET /api/india-rail and /api/mobility on the same origin to 127.0.0.1:8791. Apply per-client limits and provider spend caps before exposing the service. The local 60 requests/minute ceiling is shared. Set WAYAROO_RAIL_PORT if required.
+
+Supply RAILRADAR_API_KEY via server secrets after verifying the plan permits display. The integration uses [direct trains](https://railradar.in/docs/trains-between-stations), [one change](https://railradar.in/docs/journey-plan) and [station formation](https://railradar.in/docs/station-coach-position). Coach order is advisory. Confirm at station. Connection ranking subtracts the first leg's expected delay from scheduled interchange time. Allow 60 minutes at one station or 180 across stations. These are planning assumptions. A late onward departure is never counted as extra time. Estimates do not confirm live running.
+
+Set BUS_GTFS_RT_URL and TRAIN_GTFS_RT_URL independently to licensed HTTPS full-dataset vehicle position feeds, each restricted to its specified mode and region. Optional BUS_GTFS_RT_TOKEN and TRAIN_GTFS_RT_TOKEN are bearer credentials. For protobuf install gtfs-realtime-bindings in the server package. JSON feeds must use application/json with GTFS-RT entity.vehicle.position and vehicle.timestamp in Unix seconds. Configure required operator attribution before launch. Browser refreshes while map is visible. Missing modes remain unavailable. This web layer uses Leaflet and OSM tiles on demand. Review tile policy and capacity before scaling. No native app changes.
+
+Run node _rail/test.mjs and node _rail/mobility-test.mjs. Synthetic data only. Verify provider responses, permissions, translations, phone layout and coverage before release.
