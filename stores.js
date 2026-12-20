@@ -19,7 +19,7 @@
     pa: { sub: "ਮੁਫ਼ਤ · ਲਾਈਵ ਆਵਾਜਾਈ, ਨਕਸ਼ੇ ਅਤੇ ਤੇਲ", close: "ਬੰਦ ਕਰੋ", rate: "ਕੀ ਤੁਸੀਂ Wayaroo ਵਰਤਦੇ ਹੋ? ", ios: "App Store", android: "Google Play", or: " ਜਾਂ ", end: " ਉੱਤੇ ਰੇਟਿੰਗ ਦਿਓ" }
   };
   var w = W[lang] || W.en;
-  var APPLE = "https://apps.apple.com/au/app/wayaroo-maps-transport/id6831237478";
+  var APPLE = "https://apps.apple.com/app/wayaroo-maps-transport/id6831237478";
   var PLAY = "https://play.google.com/store/apps/details?id=com.wayaroo.app";
   var first = document.querySelector("a.store.ios"); if (first) APPLE = first.href.split("?")[0];
 
