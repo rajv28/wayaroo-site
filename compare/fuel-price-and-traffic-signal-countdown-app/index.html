@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel Price &amp; Traffic Signal Countdown App (AU) | Wayaroo</title>
+<meta name="description" content="Compare Wayaroo fuel price comparisons, EV chargers and Australian Patent Application AU 2025204459 signal countdown advisory with single-purpose fuel apps.">
+<link rel="canonical" href="https://wayaroo.com/compare/fuel-price-and-traffic-signal-countdown-app">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wayaroo">
+<meta property="og:title" content="Fuel Price &amp; Traffic Signal Countdown App (AU) | Wayaroo">
+<meta property="og:description" content="Compare Wayaroo fuel price comparisons, EV chargers and Australian Patent Application AU 2025204459 signal countdown advisory with single-purpose fuel apps.">
+<meta property="og:url" content="https://wayaroo.com/compare/fuel-price-and-traffic-signal-countdown-app">
+<meta property="og:image" content="https://wayaroo.com/img/live-melbourne.jpg">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fuel Price &amp; Traffic Signal Countdown App (AU) | Wayaroo">
+<meta name="twitter:description" content="Compare Wayaroo fuel price comparisons, EV chargers and Australian Patent Application AU 2025204459 signal countdown advisory with single-purpose fuel apps.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Wayaroo: Maps & Transport",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Web, iOS, Android, CarPlay, Android Auto",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "AUD"
+      },
+      "url": "https://wayaroo.com/",
+      "downloadUrl": [
+        "https://apps.apple.com/app/wayaroo-maps-transport/id6831237478",
+        "https://play.google.com/store/apps/details?id=com.wayaroo.app"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Ozrsym Pty Ltd",
+        "url": "https://wayaroo.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are Wayaroo traffic signal countdowns guaranteed to match every light?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. SignalFlow countdowns are estimated advisories powered by open timing and volume datasets (such as Vicmap/SCATS CC BY 4.0) under Australian Patent Application AU 2025204459. Always obey the actual signal head in front of you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I install Wayaroo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install on iPhone via the App Store (id6831237478), on Android via Google Play (com.wayaroo.app), or open the web app directly at app.wayaroo.com."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are receipt photos uploaded when I log a fill-up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Receipt text recognition runs on your device only, and fuel log history stays in local browser or app storage."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --card: #ffffff;
+    --ink: #10202b;
+    --muted: #4b5c69;
+    --line: #d4dde3;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f2;
+    --warn-bg: #fff8ea;
+    --warn-line: #f0d7a2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c141c;
+      --card: #131f2b;
+      --ink: #ecf3f8;
+      --muted: #a6b7c6;
+      --line: #273746;
+      --accent: #35c6b9;
+      --accent-soft: #132f33;
+      --warn-bg: #241f14;
+      --warn-line: #5b4822;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.58;
+    font-size: 16px;
+  }
+  header, main, footer {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  header { padding-top: 28px; padding-bottom: 12px; }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+  .nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.92rem; }
+  .nav a { color: var(--muted); text-decoration: none; }
+  .nav a:hover { color: var(--accent); text-decoration: underline; }
+  .badge {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  h1 { font-size: clamp(1.75rem, 3.6vw, 2.45rem); line-height: 1.18; letter-spacing: -0.025em; margin: 12px 0; }
+  .lead { font-size: 1.08rem; color: var(--muted); max-width: 76ch; margin: 0 0 8px; }
+  .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    margin: 22px 0;
+  }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+    font-size: 0.95rem;
+  }
+  caption {
+    text-align: left;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  thead th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    background: var(--accent-soft);
+  }
+  tbody th { font-weight: 600; width: 28%; color: var(--ink); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+  }
+  .grid h2 { font-size: 1.12rem; margin: 0 0 10px; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin: 6px 0; }
+  .note {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    margin: 18px 0;
+  }
+  h2 { font-size: 1.35rem; margin: 28px 0 10px; letter-spacing: -0.015em; }
+  details {
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  details:first-of-type { border-top: 0; }
+  summary { font-weight: 600; cursor: pointer; }
+  details p { color: var(--muted); margin: 8px 0 0; }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: var(--card);
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: #06211e;
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 36px;
+    padding-top: 18px;
+    padding-bottom: 36px;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  footer a { color: var(--muted); margin-right: 14px; }
+  @media (prefers-color-scheme: light) {
+    .btn.primary { color: #ffffff; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a class="brand" href="/">Wayaroo</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/compare/ptv-app-alternative-melbourne">PTV Alternative</a>
+      <a href="/compare/truck-caravan-bridge-clearance-gps-australia">Truck &amp; Caravan GPS</a>
+      <a href="/compare/fuel-price-and-traffic-signal-countdown-app">Fuel &amp; Signal App</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </div>
+  <span class="badge">Fuel Prices &amp; Signal Advisory Comparison</span>
+  <h1>Fuel prices, EV chargers and traffic signal countdown guidance in one app</h1>
+  <p class="lead">Check nearby petrol, diesel and EV options before you stop, and view experimental traffic signal phase countdowns built under Australian Patent Application AU 2025204459 where open signal data exists.</p>
+  <p class="meta">Updated 2026-12-21 · Published by Ozrsym Pty Ltd · Zero-JS static comparison</p>
+</header>
+<main>
+  <section class="card table-wrap" aria-label="Feature comparison table">
+    <table>
+      <caption>Wayaroo vs single-purpose fuel and traffic apps</caption>
+      <thead>
+        <tr>
+          <th scope="col">Feature</th>
+          <th scope="col">Wayaroo (Free)</th>
+          <th scope="col">Single-purpose fuel apps</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Fuel price map &amp; colour ranking</th><td>Maps petrol, E10, 95, 98, Diesel, LPG and AdBlue stations with colour cues for cheaper vs dearer stops nearby.</td><td>Dedicated price boards and station lists, often strong on historical weekly price cycles.</td></tr>
+        <tr><th scope="row">On-device receipt &amp; economy log</th><td>Optional camera receipt parser runs on-device to track fill-ups and measured L/100 km in My Garage.</td><td>Usually manual entry or loyalty-card integration only.</td></tr>
+        <tr><th scope="row">EV charging filters</th><td>Instant CCS, Type 2, CHAdeMO and 50+ kW filter chips on the same map.</td><td>Separate app typically required for EV chargers.</td></tr>
+        <tr><th scope="row">Traffic signal countdown &amp; phase advisory</th><td>Wayaroo SignalFlow driver glide advisory (Australian Patent Application AU 2025204459) using open SCATS/Vicmap signal data where supported.</td><td>Not offered by standalone fuel apps.</td></tr>
+        <tr><th scope="row">Data freshness honesty</th><td>Clearly notes that Victorian official fuel feeds are at least 24 hours old, alongside driver-shared confirmations.</td><td>Varies by state scheme (real-time in NSW/QLD/WA/SA vs lagged in VIC).</td></tr>
+        <tr><th scope="row">Retailer vouchers &amp; fuel-lock</th><td>Does not sell fuel locks or redeem supermarket dockets.</td><td>Some branded/retailer apps let you lock prices or apply loyalty discounts.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="grid" aria-label="When to choose each option">
+    <article class="card">
+      <h2>When Wayaroo fits best</h2>
+      <ul>
+        <li>You want fuel ranking, EV charging, turn-by-turn navigation, and SignalFlow advisory in one app instead of juggling three apps.</li>
+        <li>You want smart range-aware fuel suggestions that factor in your saved vehicle’s city or country burn rate.</li>
+        <li>You want to track fuel receipts on-device without uploading photos to a third-party server.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h2>When to choose a single-purpose fuel app</h2>
+      <ul>
+        <li>You want to lock in a pump price with a fuel retailer or redeem supermarket loyalty barcodes.</li>
+        <li>You prefer long-term historical weekly petrol-cycle graphs built specifically for one state.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="note" role="note">
+    Notice: Victorian official fuel prices published via Service Victoria are delayed by at least 24 hours, so always verify the price on the bowser before filling. Traffic signal countdown and speed advisory cues (Australian Patent Application AU 2025204459) are estimates based on open signal data where available; they are never connected to live signal controllers and never replace red lights, road signs, or driver judgement.
+  </section>
+
+  <section class="card" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+    <details open><summary>Are Wayaroo traffic signal countdowns guaranteed to match every light?</summary><p>No. SignalFlow countdowns are estimated advisories powered by open timing and volume datasets (such as Vicmap/SCATS CC BY 4.0) under Australian Patent Application AU 2025204459. Always obey the actual signal head in front of you.</p></details>
+    <details open><summary>Where can I install Wayaroo?</summary><p>Install on iPhone via the App Store (id6831237478), on Android via Google Play (com.wayaroo.app), or open the web app directly at app.wayaroo.com.</p></details>
+    <details open><summary>Are receipt photos uploaded when I log a fill-up?</summary><p>No. Receipt text recognition runs on your device only, and fuel log history stays in local browser or app storage.</p></details>
+  </section>
+
+  <section class="card" aria-label="Get started">
+    <h2>Compare pumps and drive smoother with Wayaroo</h2>
+    <p class="lead">Free on iOS, Android and web. No account required to browse fuel prices or EV chargers.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://app.wayaroo.com/" rel="noopener">Open Wayaroo Web</a>
+      <a class="btn" href="https://apps.apple.com/app/wayaroo-maps-transport/id6831237478" rel="noopener">App Store (iOS)</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.wayaroo.app" rel="noopener">Google Play (Android)</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><a href="/">Home</a><a href="/compare/ptv-app-alternative-melbourne">PTV Alternative</a><a href="/compare/truck-caravan-bridge-clearance-gps-australia">Truck &amp; Caravan GPS</a><a href="/compare/fuel-price-and-traffic-signal-countdown-app">Fuel &amp; Signal App</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></p>
+  <p>&copy; 2026 Ozrsym Pty Ltd. Honest feature comparison based on published capabilities; trademarks belong to their respective owners.</p>
+</footer>
+</body>
+</html>
