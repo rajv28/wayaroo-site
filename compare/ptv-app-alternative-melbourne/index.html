@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTV App Alternative for Melbourne: Live Trains, Trams &amp; Buses | Wayaroo</title>
+<meta name="description" content="Compare Wayaroo with the official PTV app for Melbourne. Live Metro Trains, V/Line, Yarra Trams and buses, multimodal trip planning, and no-account start.">
+<link rel="canonical" href="https://wayaroo.com/compare/ptv-app-alternative-melbourne">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wayaroo">
+<meta property="og:title" content="PTV App Alternative for Melbourne: Live Trains, Trams &amp; Buses | Wayaroo">
+<meta property="og:description" content="Compare Wayaroo with the official PTV app for Melbourne. Live Metro Trains, V/Line, Yarra Trams and buses, multimodal trip planning, and no-account start.">
+<meta property="og:url" content="https://wayaroo.com/compare/ptv-app-alternative-melbourne">
+<meta property="og:image" content="https://wayaroo.com/img/live-melbourne.jpg">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PTV App Alternative for Melbourne: Live Trains, Trams &amp; Buses | Wayaroo">
+<meta name="twitter:description" content="Compare Wayaroo with the official PTV app for Melbourne. Live Metro Trains, V/Line, Yarra Trams and buses, multimodal trip planning, and no-account start.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Wayaroo: Maps & Transport",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Web, iOS, Android, CarPlay, Android Auto",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "AUD"
+      },
+      "url": "https://wayaroo.com/",
+      "downloadUrl": [
+        "https://apps.apple.com/app/wayaroo-maps-transport/id6831237478",
+        "https://play.google.com/store/apps/details?id=com.wayaroo.app"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Ozrsym Pty Ltd",
+        "url": "https://wayaroo.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Wayaroo use official Melbourne live train, tram and bus data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Wayaroo uses open GTFS-Realtime and GTFS timetable feeds published under Creative Commons Attribution 4.0 licences, paired with scheduled fallback data when a live feed is temporarily unavailable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I check or top up my Myki balance inside Wayaroo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Wayaroo shows approximate fare information only. Use the official PTV app or myki website for account balance and top-ups."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Wayaroo free without a login?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Core maps, live transport, departures, and trip planning work without creating an account."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --card: #ffffff;
+    --ink: #10202b;
+    --muted: #4b5c69;
+    --line: #d4dde3;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f2;
+    --warn-bg: #fff8ea;
+    --warn-line: #f0d7a2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c141c;
+      --card: #131f2b;
+      --ink: #ecf3f8;
+      --muted: #a6b7c6;
+      --line: #273746;
+      --accent: #35c6b9;
+      --accent-soft: #132f33;
+      --warn-bg: #241f14;
+      --warn-line: #5b4822;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.58;
+    font-size: 16px;
+  }
+  header, main, footer {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  header { padding-top: 28px; padding-bottom: 12px; }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+  .nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.92rem; }
+  .nav a { color: var(--muted); text-decoration: none; }
+  .nav a:hover { color: var(--accent); text-decoration: underline; }
+  .badge {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  h1 { font-size: clamp(1.75rem, 3.6vw, 2.45rem); line-height: 1.18; letter-spacing: -0.025em; margin: 12px 0; }
+  .lead { font-size: 1.08rem; color: var(--muted); max-width: 76ch; margin: 0 0 8px; }
+  .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    margin: 22px 0;
+  }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+    font-size: 0.95rem;
+  }
+  caption {
+    text-align: left;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  thead th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    background: var(--accent-soft);
+  }
+  tbody th { font-weight: 600; width: 28%; color: var(--ink); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+  }
+  .grid h2 { font-size: 1.12rem; margin: 0 0 10px; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin: 6px 0; }
+  .note {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    margin: 18px 0;
+  }
+  h2 { font-size: 1.35rem; margin: 28px 0 10px; letter-spacing: -0.015em; }
+  details {
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  details:first-of-type { border-top: 0; }
+  summary { font-weight: 600; cursor: pointer; }
+  details p { color: var(--muted); margin: 8px 0 0; }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: var(--card);
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: #06211e;
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 36px;
+    padding-top: 18px;
+    padding-bottom: 36px;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  footer a { color: var(--muted); margin-right: 14px; }
+  @media (prefers-color-scheme: light) {
+    .btn.primary { color: #ffffff; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a class="brand" href="/">Wayaroo</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/compare/ptv-app-alternative-melbourne">PTV Alternative</a>
+      <a href="/compare/truck-caravan-bridge-clearance-gps-australia">Truck &amp; Caravan GPS</a>
+      <a href="/compare/fuel-price-and-traffic-signal-countdown-app">Fuel &amp; Signal App</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </div>
+  <span class="badge">Melbourne Public Transport Comparison</span>
+  <h1>A practical PTV app alternative for Melbourne commuters</h1>
+  <p class="lead">Wayaroo combines live Metro Trains, V/Line, trams and buses with walking, driving, fuel prices and public toilets on a single map. No sign-up is required to start.</p>
+  <p class="meta">Updated 2026-12-21 · Published by Ozrsym Pty Ltd · Zero-JS static comparison</p>
+</header>
+<main>
+  <section class="card table-wrap" aria-label="Feature comparison table">
+    <table>
+      <caption>Wayaroo vs official PTV app (Melbourne capabilities)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Feature</th>
+          <th scope="col">Wayaroo (Free)</th>
+          <th scope="col">Official PTV app</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Live vehicle map</th><td>Metro Trains, V/Line, Yarra Trams and buses drawn together on one live map with route colours and nearest-stop highlighting.</td><td>Individual route and stop lookup with service updates; focused on official public transport workflows.</td></tr>
+        <tr><th scope="row">Multimodal routing</th><td>Compare public transport side by side with driving, walking, cycling and park-and-ride trips in one search.</td><td>Dedicated public transport journey planning across Victoria.</td></tr>
+        <tr><th scope="row">Account onboarding</th><td>No account or email login needed to browse maps, departures, or plan trips.</td><td>Optional account features for saved journeys and Myki tools.</td></tr>
+        <tr><th scope="row">Scheduled + live fallback</th><td>Shows official live feeds plus offline-ready binary Victorian scheduled departures when a vehicle feed pauses.</td><td>Official agency timetable and disruption notices.</td></tr>
+        <tr><th scope="row">Myki balance &amp; mobile top-up</th><td>Shows estimated fares only. Does not access Myki accounts or take top-up payments.</td><td>Direct official link to Myki account and top-up services.</td></tr>
+        <tr><th scope="row">Car, fuel &amp; toilets on same map</th><td>Built in: fuel prices, EV chargers, parking timer, weather and public toilets.</td><td>Public transport only.</td></tr>
+        <tr><th scope="row">Languages</th><td>Over 85 UI languages with full right-to-left script support.</td><td>Primarily English.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="grid" aria-label="When to choose each option">
+    <article class="card">
+      <h2>When Wayaroo fits best</h2>
+      <ul>
+        <li>You switch between train, tram, bus, car and walking in the same week.</li>
+        <li>You want to see every nearby live train, tram and bus on one map right away without creating an account.</li>
+        <li>You travel across Melbourne, regional Victoria, Sydney, Brisbane, Auckland, Wellington or Christchurch in one app.</li>
+        <li>You prefer a multilingual interface for family members or visitors.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h2>When to choose the official PTV app</h2>
+      <ul>
+        <li>You need direct Myki balance checks, card replacement, or official account top-ups.</li>
+        <li>You want the transport agency’s primary source for formal service change notices.</li>
+        <li>You only use public transport and do not want driving, fuel, or utility map layers.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="note" role="note">
+    Wayaroo is an independent app published by Ozrsym Pty Ltd and is not affiliated with Public Transport Victoria or the Victorian Department of Transport and Planning. Live vehicle positions depend on open agency GTFS-Realtime feeds (CC BY 4.0) and may lag or pause during feed outages. Always verify platform boards and driver destination displays.
+  </section>
+
+  <section class="card" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+    <details open><summary>Does Wayaroo use official Melbourne live train, tram and bus data?</summary><p>Yes. Wayaroo uses open GTFS-Realtime and GTFS timetable feeds published under Creative Commons Attribution 4.0 licences, paired with scheduled fallback data when a live feed is temporarily unavailable.</p></details>
+    <details open><summary>Can I check or top up my Myki balance inside Wayaroo?</summary><p>No. Wayaroo shows approximate fare information only. Use the official PTV app or myki website for account balance and top-ups.</p></details>
+    <details open><summary>Is Wayaroo free without a login?</summary><p>Yes. Core maps, live transport, departures, and trip planning work without creating an account.</p></details>
+  </section>
+
+  <section class="card" aria-label="Get started">
+    <h2>Try Wayaroo on Melbourne live transport</h2>
+    <p class="lead">Open in your phone browser immediately, or install on iPhone and Android.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://app.wayaroo.com/" rel="noopener">Open Wayaroo Web</a>
+      <a class="btn" href="https://apps.apple.com/app/wayaroo-maps-transport/id6831237478" rel="noopener">App Store (iOS)</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.wayaroo.app" rel="noopener">Google Play (Android)</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><a href="/">Home</a><a href="/compare/ptv-app-alternative-melbourne">PTV Alternative</a><a href="/compare/truck-caravan-bridge-clearance-gps-australia">Truck &amp; Caravan GPS</a><a href="/compare/fuel-price-and-traffic-signal-countdown-app">Fuel &amp; Signal App</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></p>
+  <p>&copy; 2026 Ozrsym Pty Ltd. Honest feature comparison based on published capabilities; trademarks belong to their respective owners.</p>
+</footer>
+</body>
+</html>
