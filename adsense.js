@@ -69,7 +69,7 @@
     var p = document.createElement("p");
     p.appendChild(document.createTextNode("Wayaroo is free. With your permission, Google shows ads and uses cookies on wayaroo.com. "));
     var a = document.createElement("a");
-    a.href = "privacy.html";
+    a.href = "https://wayaroo.com/privacy.html";
     a.textContent = "Privacy policy";
     p.appendChild(a);
 
