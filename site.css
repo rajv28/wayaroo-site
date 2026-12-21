@@ -60,7 +60,8 @@ footer a.soc:hover, footer a.soc:focus-visible { background:var(--card); transfo
 @media (prefers-reduced-motion: reduce) { footer a.soc { transition:none; } footer a.soc:hover { transform:none; } }
 
 .links a.open { background:var(--brand); color:#fff; padding:8px 14px; border-radius:10px; font-weight:700; text-decoration:none; }
-.hero .soon { font-size:15px; margin:12px 0 14px; opacity:.9; }
+.hero .soon { font-size:15px; margin:12px 0 14px; opacity:.92; }
+.hero .soon a { color:#fff; font-weight:600; text-decoration:underline; text-underline-offset:2px; }
 
 /* City pages and cities.html (13 Nov 2026) */
 .tablewrap { overflow-x:auto; margin:8px 0 12px; }
