@@ -58,3 +58,5 @@
 - Price: free. No account. Settings stay on the phone.
 - No pop-ups or banners while driving or navigating.
 - Every data source is credited and used under a commercial-friendly licence.
+
+- New Zealand commuter guides: https://wayaroo.com/auckland.html (AT HOP), https://wayaroo.com/wellington.html (Metlink Snapper), https://wayaroo.com/christchurch.html (Metrocard)
