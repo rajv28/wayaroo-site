@@ -29,7 +29,7 @@ FOOT = '''  <footer>
     <p>© 2026 Ozrsym Pty Ltd</p>
   </footer>'''
 CTA = f'''  <section class="cta">
-    <div><b>Get Wayaroo on the App Store or Google Play, or use it in your browser.</b><br><span class="note">Free, no account, 20 languages. For iPhone, iPad and Android.</span></div>
+    <div><b>Get Wayaroo on the App Store or Google Play, or use it in your browser.</b><br><span class="note">Free, no account, 100+ languages. For iPhone, iPad and Android.</span></div>
     <span class="ctabtns"><a class="badge" href="{STORE}">Download on the App Store</a><a class="badge" href="{PLAY}">Get it on Google Play</a><a class="webbadge" href="{APP}" aria-label="Open Wayaroo in your browser: free, no download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 8.5h18.4M2.8 15.5h18.4"/></svg><span><small>Free · no download</small><b>Open in your browser</b></span></a></span>
   </section>'''
 

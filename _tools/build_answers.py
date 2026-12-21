@@ -18,7 +18,7 @@ FACTS = [
     ("Price", "Free. No account"),
     ("Platforms", "Web browser (app.wayaroo.com), iPhone and iPad (App Store, with Apple CarPlay), Android (Google Play)"),
     ("Made by", "Ozrsym Pty Ltd, Victoria, Australia"),
-    ("Languages", "20 languages checked by people; more by machine translation"),
+    ("Languages", "100+ languages (20 core human-checked plus 80+ additional translated locales)"),
     ("Live public transport in Australia", "Melbourne and regional Victoria, Sydney and New South Wales, Brisbane, the Gold Coast, the Sunshine Coast, Cairns, Adelaide and Canberra"),
     ("Live public transport in other countries", "About 390 operators with open live feeds in 13 other countries, for example Edmonton, Halifax and Kumamoto"),
     ("Not live", "Perth (timetable times only), Hobart, Darwin and New Zealand"),
@@ -38,7 +38,7 @@ QA = [
     ("Does Wayaroo show public toilets?", "Yes. Wayaroo shows the toilets of the National Public Toilet Map of Australia with opening hours and accessibility, plus customer toilets in shops, libraries and service stations."),
     ("Does Wayaroo work with Apple CarPlay?", "Yes. The iPhone app works with Apple CarPlay. Android Auto is not in Wayaroo."),
     ("Where does the live transport data come from?", "From each operator's own open live feed, for example Transport Victoria, Transport for NSW, Translink, Adelaide Metro and Transport Canberra. Positions can be late or wrong, so always check the sign at the stop."),
-    ("Which languages does Wayaroo support?", "People checked 20 languages: English, Chinese (Simplified and Traditional), Hindi, Punjabi, Arabic, Vietnamese, Greek, Italian, Filipino, Spanish, Nepali, Bengali, Urdu, Tamil, Korean, Japanese, Indonesian, French and German. More languages are machine translated."),
+    ("Which languages does Wayaroo support?", "Wayaroo supports 100+ languages (20 core human-checked: English, Chinese (Simplified and Traditional), Hindi, Punjabi, Arabic, Vietnamese, Greek, Italian, Filipino, Spanish, Nepali, Bengali, Urdu, Tamil, Korean, Japanese, Indonesian, French and German, plus 80+ additional translated locales)."),
 ]
 
 def page():
