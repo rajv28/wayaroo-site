@@ -315,6 +315,35 @@
       <a class="btn" href="https://play.google.com/store/apps/details?id=com.wayaroo.app" rel="noopener">Google Play (Android)</a>
     </div>
   </section>
+
+  <section class="card">
+    <h2>Worked fuel detour + signal wait scenario</h2>
+    <p>A real fill-up decision combines two numbers: how much you save at the pump minus the extra fuel used driving out of your way, and how many minutes of extra driving (and red lights) that detour adds.</p>
+    <table>
+      <thead><tr><th>Example (45 L ULP91 fill, 8 L/100 km)</th><th>Station A (on route)</th><th>Station B (3.5 km detour each way)</th></tr></thead>
+      <tbody>
+        <tr><td><b>Posted price</b></td><td>194.9 c/L</td><td>182.9 c/L (12 c/L cheaper)</td></tr>
+        <tr><td><b>Gross saving on 45 L</b></td><td>Baseline ($87.71)</td><td><b>+$5.40 gross saving</b> ($82.31)</td></tr>
+        <tr><td><b>Round-trip detour fuel burn</b></td><td>$0.00</td><td>(7 km ÷ 100) × 8 L × $1.83 = <b>−$1.02</b></td></tr>
+        <tr><td><b>Net saving after detour fuel</b></td><td>—</td><td><b>+$4.38 net saving</b> (worth it if you have ~6–8 min spare)</td></tr>
+      </tbody>
+    </table>
+    <p>Wayaroo automates this net-saving comparison using your saved vehicle's fuel consumption and tank capacity, colour-coding stations from cheapest to dearest so you spot worthwhile stops in under two seconds.</p>
+  </section>
+  <section class="card">
+    <h2>Official fuel feeds &amp; AU 2025204459 signal prediction explained</h2>
+    <table>
+      <thead><tr><th>Feature</th><th>Data source / basis</th><th>Freshness &amp; accuracy disclaimer</th></tr></thead>
+      <tbody>
+        <tr><td><b>NSW / TAS / WA fuel prices</b></td><td>Official state government open APIs (NSW FuelCheck, FuelCheck TAS, FuelWatch WA)</td><td>Near-real-time or daily statutory cycle depending on state scheme; driver confirmations help flag rapid changes</td></tr>
+        <tr><td><b>Victoria fuel prices</b></td><td>Victorian Government Servo Saver open data + driver reports</td><td>Published official Victorian feeds carry a statutory delay (at least 24 hours old); confirm the physical servo sign before filling</td></tr>
+        <tr><td><b>Traffic signal countdown &amp; phase prediction</b></td><td>Australian Patent Application <b>AU 2025204459</b> (historical cycle models &amp; intersection observations)</td><td>Estimate only — live traffic volume, pedestrian phases, tram priority and emergency overrides change timing dynamically. <b>Always obey the actual traffic light signal.</b></td></tr>
+        <tr><td><b>Driving screen safety</b></td><td>Zero ads and zero pop-up banners while moving or navigating</td><td>Built to reduce glance time on phone, CarPlay and Android Auto screens</td></tr>
+      </tbody>
+    </table>
+    <h3>Why combining fuel cycle timing with detour math saves more</h3>
+    <p>Major Australian capital cities follow recurring retail petrol price cycles where average unleaded prices can swing by 30 to 50 cents per litre between the trough and peak of the cycle. Filling only 10–15 litres when prices are rising near peak, and waiting to fill a full tank at the trough using verified detour math, typically outperforms driving far out of your way on a single peak-price day. Always compare the net dollar saving after extra detour fuel and stop-start intersection wait time, and treat every map estimate as guidance secondary to posted pump signs and actual traffic lights. Wayaroo works free in any browser, on iPhone and Android, and inside Apple CarPlay and Android Auto with zero ads shown while driving.</p>
+  </section>
 </main>
 <footer>
   <p><a href="/">Home</a><a href="/compare/ptv-app-alternative-melbourne">PTV Alternative</a><a href="/compare/truck-caravan-bridge-clearance-gps-australia">Truck &amp; Caravan GPS</a><a href="/compare/fuel-price-and-traffic-signal-countdown-app">Fuel &amp; Signal App</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></p>

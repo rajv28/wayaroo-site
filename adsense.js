@@ -28,7 +28,24 @@
     }
   }
 
+
+  function isEditorialEligible() {
+    if (/\/(about|what-is-wayaroo|cities|guides|privacy|terms|support|credits|404|get)(\.html)?$/i.test(location.pathname || "")) return false;
+    var rob = document.querySelector('meta[name="robots"]');
+    if (rob && /noindex/i.test(rob.getAttribute("content") || "")) return false;
+    if (document.body) {
+      var clone = document.body.cloneNode(true);
+      var drop = clone.querySelectorAll("script,style,nav,footer,aside.adslot");
+      for (var d = 0; d < drop.length; d++) drop[d].remove();
+      var text = (clone.textContent || "").replace(/\s+/g, " ").trim();
+      var words = text ? text.split(" ").length : 0;
+      if (words < 650) return false;
+    }
+    return true;
+  }
+
   function loadAds() {
+    if (!isEditorialEligible()) return;
     document.documentElement.classList.add("ads-on");
     if (!loaded) {
       loaded = true;
@@ -53,7 +70,11 @@
   }
 
   if (!inEurope) {
-    loadAds();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", loadAds, { once: true });
+    } else {
+      loadAds();
+    }
     return;
   }
 

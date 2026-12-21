@@ -318,6 +318,35 @@
       <a class="btn" href="https://play.google.com/store/apps/details?id=com.wayaroo.app" rel="noopener">Google Play (Android)</a>
     </div>
   </section>
+
+  <section class="card">
+    <h2>Worked Melbourne commuter scenarios</h2>
+    <p>Comparing two apps side by side helps most on the messy days when a train is delayed, rain rolls in, or you need to decide between waiting on a platform and walking two blocks to a parallel tram.</p>
+    <table>
+      <thead><tr><th>Scenario</th><th>Official PTV app strength</th><th>How Wayaroo approaches it</th></tr></thead>
+      <tbody>
+        <tr><td><b>City Loop or level-crossing disruption</b></td><td>Official disruption bulletins and Myki balance management</td><td>Shows live moving Metro trains, Yarra Trams and replacement/parallel buses on the same map layer so you see the fastest working corridor immediately</td></tr>
+        <tr><td><b>First-time visitor / non-English speaker</b></td><td>Official agency terms and journey planner</td><td>Opens with zero account in 100+ languages (20 core human-checked plus 80+ additional translated locales) with spoken next-stop alerts and an English "Show the driver" stop card</td></tr>
+        <tr><td><b>Multimodal park-and-ride morning</b></td><td>Public transport timetable details</td><td>Combines station parking, nearby fuel prices, live weather/rain radar, speed limits and train departures inside one single interface</td></tr>
+        <tr><td><b>Fare balance &amp; Myki top-up</b></td><td>Authoritative official account login, instant top-up and concession cards</td><td>Does not store Myki credentials or take payments—shows estimated fare guidance only and directs users to PTV for account tasks</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2>Data architecture, refresh timing &amp; offline fallback</h2>
+    <table>
+      <thead><tr><th>Layer</th><th>Upstream open source</th><th>Refresh &amp; offline behaviour</th></tr></thead>
+      <tbody>
+        <tr><td><b>Live trains, trams &amp; buses</b></td><td>Transport Victoria open GTFS-Realtime (CC BY 4.0)</td><td>Cached snapshot refreshes continuously on the server; falls back to scheduled GTFS times if an operator live feed pauses</td></tr>
+        <tr><td><b>Stop index &amp; route geometry</b></td><td>Published static GTFS bundles</td><td>Supports fast nearby-stop lookup and clearly flags scheduled vs live-tracked departures</td></tr>
+        <tr><td><b>Map tiles &amp; walking/driving</b></td><td>OpenStreetMap contributors + open routing</td><td>Works with downloadable offline map areas for tunnels, basements and regional dead zones</td></tr>
+        <tr><td><b>Accessibility &amp; language</b></td><td>100+ UI/announcement locales + RTL scripts</td><td>Large touch targets, high-contrast dark/light themes, Reduce Motion support and screen-reader labels</td></tr>
+      </tbody>
+    </table>
+    <p><b>When to open the official PTV app first:</b> Whenever you need to check exact Myki money/pass balances, register a card, request a refund, or verify official major-event diversion notices signed by Transport Victoria.</p>
+    <h3>Frequently overlooked Melbourne commuter checks</h3>
+    <p>Before leaving home on weekday mornings or trackwork weekends, check three details side by side: (1) whether your train is running via the City Loop or direct to Flinders Street, (2) whether a parallel Yarra Tram corridor inside or near the Free Tram Zone avoids a crowded platform transfer, and (3) whether your trip crosses from Zone 1 into Zone 2 without a valid touch-on. Using one map showing live trains, trams, buses, parking, weather and fuel prices cuts app-switching while keeping your saved places private on-device with zero login required.</p>
+  </section>
 </main>
 <footer>
   <p><a href="/">Home</a><a href="/compare/ptv-app-alternative-melbourne">PTV Alternative</a><a href="/compare/truck-caravan-bridge-clearance-gps-australia">Truck &amp; Caravan GPS</a><a href="/compare/fuel-price-and-traffic-signal-countdown-app">Fuel &amp; Signal App</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></p>
