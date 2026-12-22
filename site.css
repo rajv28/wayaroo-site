@@ -154,3 +154,23 @@ footer button.footlink { appearance:none; background:none; border:0; padding:12p
 #desktop-app .dt-links a:not(.badge):hover { border-color: #0d9488; background: rgba(13, 148, 136, .12); }
 #desktop-app .dt-links .badge { white-space: nowrap; }
 @media (max-width: 720px) { #desktop-app .grid { grid-template-columns: 1fr; } }
+
+/* AI connector buttons (ChatGPT, Claude, Gemini) — distinct class="aibtn", never class="soc" */
+#ai-connectors { grid-template-columns: 1fr; }
+#ai-connectors .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 16px 0 18px; }
+@media (max-width: 760px) { #ai-connectors .grid { grid-template-columns: 1fr; } }
+#ai-connectors .card { display: flex; flex-direction: column; gap: 10px; }
+#ai-connectors .card p { flex: 1; }
+#ai-connectors .ai-card-title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 18px; }
+#ai-connectors .ai-card-title svg { width: 22px; height: 22px; flex: none; }
+.ai-actions, footer .ai-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+footer .ai-foot { margin: 14px 0 8px; }
+footer .ai-foot > span { margin-right: 4px; font-weight: 600; color: var(--ink); }
+a.aibtn, button.aibtn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 8px 14px; margin: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 14px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .15s ease, border-color .15s ease; }
+a.aibtn svg, button.aibtn svg { width: 18px; height: 18px; flex: none; }
+.ai-chatgpt svg { color: #10a37f; }
+.ai-claude svg { color: #d97757; }
+.ai-gemini svg { color: #4285f4; }
+a.aibtn.ai-setup, button.aibtn.ai-setup { color: var(--brand); border-color: var(--brand); }
+a.aibtn:hover, button.aibtn:hover, a.aibtn:focus-visible, button.aibtn:focus-visible { border-color: var(--brand); transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) { a.aibtn, button.aibtn { transition: none; } a.aibtn:hover, button.aibtn:hover { transform: none; } }
