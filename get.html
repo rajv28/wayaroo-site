@@ -11,12 +11,23 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="site.css?v=202612111">
 <script>
-/* One short link for social media bios, posters and QR codes (18 Nov 2026): wayaroo.com/get opens the store of the phone.
-   iPhone and iPad: the App Store; Android: Google Play; a computer stays on this page (both badges and the web app). */
+/* One short link for social media bios, posters and QR codes: passes ?ct= (App Store) and &referrer= (Google Play). */
 (function () {
+  var sp = new URLSearchParams(location.search || "");
+  var clean = function (v, m) { return String(v || "").replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, m); };
+  var s = clean(sp.get("s") || sp.get("src") || sp.get("utm_source"), 24);
+  var p = clean(sp.get("p") || sp.get("post") || sp.get("utm_content"), 36);
+  var c = clean(sp.get("c") || sp.get("utm_campaign"), 40) || clean([s, p].filter(Boolean).join("_"), 40);
   var ua = navigator.userAgent || "";
-  if (/Android/i.test(ua)) location.replace("https://play.google.com/store/apps/details?id=com.wayaroo.app");
-  else if (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) location.replace("https://apps.apple.com/au/app/wayaroo-maps-transport/id6831237478");
+  if (/Android/i.test(ua)) {
+    var r = new URLSearchParams();
+    if (s) r.set("utm_source", s);
+    r.set("utm_medium", "get");
+    if (c) r.set("utm_campaign", c);
+    location.replace("https://play.google.com/store/apps/details?id=com.wayaroo.app" + (s || c ? "&referrer=" + encodeURIComponent(r.toString()) : ""));
+  } else if (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    location.replace("https://apps.apple.com/app/wayaroo-maps-transport/id6831237478" + (c ? "?ct=" + encodeURIComponent(c) + "&mt=8" : ""));
+  }
 })();
 </script>
 </head>
@@ -33,5 +44,6 @@
   </section>
 </div>
 <script src="stores.js?v=202612111" defer></script>
+<script>(function(){try{var sp=new URLSearchParams(location.search||'');var s=sp.get('s')||sp.get('src')||sp.get('utm_source')||'website';var p=sp.get('p')||sp.get('post')||sp.get('utm_content')||sp.get('utm_campaign')||'';var r=sp.get('r')||'';var links=document.querySelectorAll('a[href^="https://app.wayaroo.com"]');for(var i=0;i<links.length;i++){try{var u=new URL(links[i].href);if(s&&!u.searchParams.has('s')&&!u.searchParams.has('utm_source'))u.searchParams.set('s',s.slice(0,24));if(p&&!u.searchParams.has('p')&&!u.searchParams.has('utm_content'))u.searchParams.set('p',p.slice(0,44));if(r&&!u.searchParams.has('r'))u.searchParams.set('r',r.slice(0,16));links[i].href=u.toString();}catch(e){}}}catch(e){}})();</script>
 </body>
 </html>
