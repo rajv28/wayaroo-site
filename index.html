@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://wayaroo.com/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=202612211">
+<link rel="stylesheet" href="site.css?v=202612221">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wayaroo">
 <meta property="og:title" content="Wayaroo: live maps, public transport and directions worldwide">
@@ -237,6 +237,19 @@ if(el)el.textContent="100+ languages · "+out.slice(0,6).map(function(k){return 
 </div>
 <p><a class="badge" href="https://app.wayaroo.com/">Open Wayaroo Web App</a></p>
 </div>
+</section>
+
+<section class="feature" id="desktop-app">
+<div>
+<h2>Wayaroo Desktop for macOS &amp; Windows</h2>
+<p>Prefer a full desktop window? Download the free native Wayaroo Desktop app by Ozrsym Pty Ltd with hardware-accelerated 3D Earth &amp; Solar System rendering, smooth GPS tracking, persistent satellites at all zoom levels, one-click Back to Earth reset, and SHA-256 verified auto-updates.</p>
+<div class="grid">
+<div class="card" id="dt-mac"><h3>macOS (Universal · v1.11.0)</h3><p>Apple Silicon &amp; Intel · macOS 13+ · Metal WebGL2, CoreLocation GPS &amp; native menu bar.</p><p class="dt-links"><a class="badge" href="https://github.com/rajv28/wayaroo-desktop/releases/latest/download/Wayaroo-1.11.0-macOS-universal.dmg">Download .dmg</a> <a href="https://github.com/rajv28/wayaroo-desktop/releases/latest/download/Wayaroo-1.11.0-macOS-universal.pkg">Installer .pkg</a></p></div>
+<div class="card" id="dt-win"><h3>Windows 10 &amp; 11 (x64 &amp; ARM64 · v1.11.0)</h3><p>Native .NET 8 + WebView2 (Direct3D11) · per-user installer plus portable Intel/AMD &amp; ARM64 builds.</p><p class="dt-links"><a class="badge" href="https://github.com/rajv28/wayaroo-desktop/releases/latest/download/Wayaroo-Setup-1.11.0-win-x64.exe">Installer .exe</a> <a href="https://github.com/rajv28/wayaroo-desktop/releases/latest/download/Wayaroo-1.11.0-win-x64-portable.zip">x64 .zip</a> <a href="https://github.com/rajv28/wayaroo-desktop/releases/latest/download/Wayaroo-1.11.0-win-arm64-portable.zip">ARM64 .zip</a></p></div>
+</div>
+<p><a href="https://app.wayaroo.com/desktop.html">Full feature parity &amp; SHA-256 checksums →</a></p>
+</div>
+<script>(function(){try{var ua=navigator.userAgent||'';var el=/Macintosh|Mac OS X/i.test(ua)?document.getElementById('dt-mac'):/Windows/i.test(ua)?document.getElementById('dt-win'):null;if(el){el.classList.add('dt-rec');var s=document.createElement('small');s.className='step';s.textContent='Recommended for this computer';el.insertBefore(s,el.firstChild);}}catch(e){}})();</script>
 </section>
 <section class="trust">
 <h2>Built to be trusted</h2>

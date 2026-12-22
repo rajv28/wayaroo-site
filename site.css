@@ -144,3 +144,6 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display:none !important; }
 .eu-consent .eu-btn.primary { background:var(--brand); border-color:var(--brand); color:#fff; }
 .eu-consent .eu-btn:focus-visible { outline:3px solid var(--sun); outline-offset:2px; }
 footer button.footlink { appearance:none; background:none; border:0; padding:12px 0; margin-right:16px; font:inherit; color:var(--muted); text-decoration:underline; cursor:pointer; }
+
+.dt-rec { border: 2px solid #0d9488; box-shadow: 0 0 0 3px rgba(13, 148, 136, .18); }
+.dt-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
