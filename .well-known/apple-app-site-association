@@ -1,0 +1,36 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "VT3PQ3HPJX.com.wayaroo.app"
+        ],
+        "components": [
+          {
+            "/": "/get*",
+            "exclude": true,
+            "comment": "Keep smart store redirect links in browser -> App Store"
+          },
+          {
+            "/": "/go*",
+            "exclude": true,
+            "comment": "Keep ultra-short store redirect links in browser -> App Store"
+          },
+          {
+            "/": "/mcp*",
+            "exclude": true,
+            "comment": "Keep public MCP endpoint excluded from iOS app capture"
+          },
+          {
+            "/": "/api/*",
+            "exclude": true,
+            "comment": "Exclude REST API endpoints"
+          },
+          {
+            "/": "/*"
+          }
+        ]
+      }
+    ]
+  }
+}
