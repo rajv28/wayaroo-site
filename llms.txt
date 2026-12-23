@@ -63,7 +63,7 @@
 - No pop-ups or banners while driving or navigating.
 - Every data source is credited and used under a commercial-friendly licence.
 
-- New Zealand commuter guides: https://wayaroo.com/auckland.html (AT HOP), https://wayaroo.com/wellington.html (Metlink Snapper), https://wayaroo.com/christchurch.html (Metrocard)
+- New Zealand commuter guides: https://wayaroo.com/auckland.html (AT HOP), https://wayaroo.com/wellington.html (Metlink Snapper), https://wayaroo.com/christchurch.html (Motu Move)
 - Official social channels: Facebook https://www.facebook.com/wayaroo1/ · YouTube https://www.youtube.com/@wayarooapp · LinkedIn https://www.linkedin.com/company/wayaroo · X https://x.com/wayaroo · TikTok https://www.tiktok.com/@app.wayaroo.com · Reddit https://www.reddit.com/user/Wayaroo/
 - Native desktop apps (macOS Universal & Windows x64/ARM64): https://app.wayaroo.com/desktop.html
 - Offline 72-hour household readiness & rally-point guide: https://wayaroo.com/local-readiness-checklist/
