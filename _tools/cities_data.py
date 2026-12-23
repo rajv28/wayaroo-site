@@ -403,7 +403,7 @@ CITIES = [
         plan="In Japan, Wayaroo plans the trip by car, bike or on foot, and shows the live buses with their next stops. Trip plans by public transport are in Victoria and New South Wales only, for now.",
         fare="",
         extras=[
-            "<b>In Japanese.</b> Wayaroo works in Japanese (日本語) and 19 other languages. Stop and route names show as the bus companies write them.",
+            "<b>In Japanese.</b> Wayaroo works in Japanese (日本語) and 100+ other languages. Stop and route names show as the bus companies write them.",
             "<b>How late, stop by stop.</b> The next stops show the predicted time from the bus company's own data.",
         ],
         faq=[
@@ -449,7 +449,7 @@ CITIES = [
         plan="In Japan, Wayaroo plans the trip by car, bike or on foot, and shows the live trams and buses. Trip plans by public transport are in Victoria and New South Wales only, for now.",
         fare="",
         extras=[
-            "<b>In Japanese.</b> Wayaroo works in Japanese (日本語) and 19 other languages. Line and stop names show as the operators write them.",
+            "<b>In Japanese.</b> Wayaroo works in Japanese (日本語) and 100+ other languages. Line and stop names show as the operators write them.",
         ],
         faq=[
             ("Is there a live tram map of Toyama?", "Yes. Wayaroo shows Toyama's trams moving on a map, with Toyama City's Maidohaya buses. It is free and needs no account. Open it in a browser or get the app for iPhone or Android."),
@@ -568,7 +568,7 @@ CITIES = [
         plan="In Japan, Wayaroo plans the trip by car, bike or on foot, and shows the live buses with their next stops. Trip plans by public transport are in the Australian states of Victoria and New South Wales only, for now.",
         fare="",
         extras=[
-            "<b>In Japanese.</b> Wayaroo works in Japanese (日本語) and 19 other languages. Stop names and destinations show as Mie Kotsu writes them.",
+            "<b>In Japanese.</b> Wayaroo works in Japanese (日本語) and 100+ other languages. Stop names and destinations show as Mie Kotsu writes them.",
             "<b>The first look.</b> The first time someone opens a place, the stop names can take a minute to come in. After that they show at once.",
         ],
         faq=[
