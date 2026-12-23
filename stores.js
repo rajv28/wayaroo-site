@@ -91,3 +91,45 @@
     }).catch(function () {});
   });
 })();
+
+/* Interactive 3-Tab Free | Silver | Gold pricing showcase & Annual/Monthly billing toggle (zero inline scripts). */
+(function () {
+  var box = document.querySelector('[data-upg-web="1"]');
+  if (!box) return;
+  function setTier(tier) {
+    box.setAttribute('data-tier', tier);
+    box.querySelectorAll('[data-upg-tab]').forEach(function (b) {
+      var on = b.getAttribute('data-upg-tab') === tier;
+      b.classList.toggle('is-on', on);
+      if (b.getAttribute('role') === 'tab') b.setAttribute('aria-selected', String(on));
+    });
+    box.querySelectorAll('[data-upg-panel]').forEach(function (p) {
+      p.hidden = p.getAttribute('data-upg-panel') !== tier;
+    });
+  }
+  function setCycle(cycle) {
+    var annual = cycle !== 'monthly';
+    box.setAttribute('data-cycle', annual ? 'annual' : 'monthly');
+    ['silver', 'gold'].forEach(function (k) {
+      var ti = box.querySelector('[data-upg-title="' + k + '"]');
+      var pr = box.querySelector('[data-upg-price="' + k + '"]');
+      var ct = box.querySelector('[data-upg-cta="' + k + '"]');
+      var sv = box.querySelector('[data-upg-save="' + k + '"]');
+      var tl = box.querySelector('[data-upg-tlabel="' + k + '"]');
+      if (ti) ti.textContent = ti.getAttribute(annual ? 'data-annual' : 'data-monthly') || '';
+      if (pr) pr.textContent = pr.getAttribute(annual ? 'data-annual' : 'data-monthly') || '';
+      if (ct) ct.textContent = ct.getAttribute(annual ? 'data-annual' : 'data-monthly') || '';
+      if (sv) sv.textContent = annual ? 'Save 58%' : 'Switch to annual';
+      if (tl) tl.textContent = annual ? 'compared to' : 'and save 58%:';
+    });
+    box.querySelectorAll('[data-upg-cycle-toggle]').forEach(function (btn) {
+      btn.textContent = annual ? 'monthly subscription' : 'annual subscription';
+    });
+  }
+  box.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-upg-tab]') : null;
+    if (t) { setTier(t.getAttribute('data-upg-tab') || 'silver'); return; }
+    var c = e.target && e.target.closest ? e.target.closest('[data-upg-cycle-toggle]') : null;
+    if (c) setCycle(box.getAttribute('data-cycle') === 'monthly' ? 'annual' : 'monthly');
+  });
+})();
