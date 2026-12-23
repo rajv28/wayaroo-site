@@ -1,42 +1,180 @@
-:root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --brand: #0f766e; }
+/* Wayaroo Docs & Legal Pages — aligned with akoy/DESIGN.md. Zero external font CDNs. */
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --soft: #f1f5f9;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --brand: #0f766e;
+  --font-display: "SF Pro Display", "Avenir Next", "Segoe UI Variable Display", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #070d19;
+    --card: #0f172a;
+    --soft: #162033;
+    --ink: #f1f5f9;
+    --ink-2: #cbd5e1;
+    --muted: #94a3b8;
+    --line: #233047;
+    --brand: #2dd4bf;
+  }
+}
+
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: #f8fafc;
+  background: var(--bg);
   color: var(--ink);
-  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font: 16px/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
-main { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-header img { width: 32px; height: 32px; }
-header a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 18px; }
-h1 { font-size: 26px; margin: 12px 0 4px; }
-h2 { font-size: 18px; margin: 28px 0 6px; }
-p, li { color: #334155; }
-a { color: var(--brand); }
-.draft { background: #fef3c7; color: #92400e; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
-th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { color: var(--muted); font-weight: 600; }
+main { max-width: 780px; margin: 0 auto; padding: 24px 18px 68px; }
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+header img { width: 32px; height: 32px; border-radius: 8px; }
+header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 34px);
+  line-height: 1.14;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+  margin: 14px 0 8px;
+}
+h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: -0.018em;
+  margin: 30px 0 8px;
+}
+p, li { color: var(--ink-2); max-width: 68ch; }
+li { margin-bottom: 6px; }
+a { color: var(--brand); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.draft {
+  background: #fef3c7;
+  color: #78350f;
+  border: 1px solid #fcd34d;
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  font-size: 14.5px;
+}
+@media (prefers-color-scheme: dark) {
+  .draft { background: rgba(245, 158, 11, 0.14); color: #fde68a; border-color: rgba(251, 191, 36, 0.35); }
+}
+
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  margin-top: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 650; background: var(--soft); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: color-mix(in srgb, var(--soft) 50%, transparent); }
 small { color: var(--muted); }
-:root { --bg: #f8fafc; --card: #ffffff; }
-@media (prefers-color-scheme: dark) { :root { --ink: #e2e8f0; --muted: #94a3b8; --line: #1e293b; --bg: #0b1220; --card: #111a2c; --brand: #14b8a6; } body { background: var(--bg); color: var(--ink); } p, li { color: #cbd5e1; } }
-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; padding: 2px 6px; border-radius: 6px; background: var(--card); border: 1px solid var(--line); color: var(--ink); word-break: break-all; }
+code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: var(--r-xs);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  word-break: break-word;
+}
 .ai-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 22px; }
-.mcp-box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 22px; }
+.mcp-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 0 22px;
+}
 .ai-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 16px 0 24px; }
-.ai-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.ai-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 .ai-card h3 { margin: 0; font-size: 17px; color: var(--ink); display: flex; align-items: center; gap: 7px; }
 .ai-card p { margin: 0; font-size: 14.5px; flex: 1; }
-a.aibtn, button.aibtn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 14px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap; }
+a.aibtn, button.aibtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 14px/1.2 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
 a.aibtn svg, button.aibtn svg { width: 18px; height: 18px; flex: none; }
 .ai-chatgpt svg { color: #10a37f; }
-.ai-claude svg { color: #d97757; }
-.ai-gemini svg { color: #4285f4; }
+.ai-claude svg { color: #c2410c; }
+.ai-gemini svg { color: #2563eb; }
 a.aibtn.ai-setup, button.aibtn.ai-setup { color: var(--brand); border-color: var(--brand); }
-a.aibtn:hover, button.aibtn:hover { border-color: var(--brand); }
-.table-wrap { overflow-x: auto; }
-footer.ai-page-foot { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+a.aibtn:hover, button.aibtn:hover { border-color: var(--brand); transform: translateY(-1px); }
+footer.ai-page-foot {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
 footer.ai-page-foot .ai-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
 footer.ai-page-foot a.soc { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0 4px 0 0; vertical-align: middle; }
 footer.ai-page-foot a.soc svg { width: 28px; height: 28px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  a.aibtn:hover, button.aibtn:hover { transform: none !important; }
+}
