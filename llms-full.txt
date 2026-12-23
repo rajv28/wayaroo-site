@@ -107,3 +107,14 @@ Wayaroo supports 100+ languages (20 core human-checked: English, Chinese (Simpli
 - Contact: support@wayaroo.com
 
 Updated 2 December 2026. Source page: https://wayaroo.com/what-is-wayaroo.html
+
+
+## Pricing, B2B API & New Guides (23 Dec 2026)
+- Pricing (Free Forever vs optional Wayaroo Pro $3.99/mo or $29/yr AUD, no account): https://wayaroo.com/pricing.html
+- Self-Serve B2B API & MCP Tiers ($0/$49/$249/$990+ AUD, SLA & AU 2025204459 pilot licensing): https://wayaroo.com/b2b-api.html
+- MCP Discovery Card: https://app.wayaroo.com/.well-known/mcp.json
+- Melbourne Tram Tracker: https://wayaroo.com/melbourne-tram-tracker.html
+- Cheap Petrol NSW & VIC: https://wayaroo.com/cheap-petrol-nsw-vic.html
+- Wayaroo vs Wallaroo (disambiguation & Desktop v1.11.0): https://wayaroo.com/wayaroo-vs-wallaroo.html
+- International Students (100+ languages): https://wayaroo.com/international-students-australia-transport.html
+- Rideshare & Delivery Drivers (Fuel + ATO logbook + zero driving ads): https://wayaroo.com/rideshare-delivery-driver-fuel-logbook.html

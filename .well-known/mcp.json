@@ -1,0 +1,351 @@
+{
+  "schema": "https://modelcontextprotocol.io/schemas/discovery/v1",
+  "name": "wayaroo-public-mcp",
+  "title": "Wayaroo Public Transport, Fuel & Travel MCP",
+  "version": "2026.12.23",
+  "publisher": "Ozrsym Pty Ltd (ABN 56 671 004 390)",
+  "endpoint": "https://app.wayaroo.com/mcp",
+  "transport": "streamable-http-json",
+  "protocols": [
+    "2025-11-25",
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "auth": {
+    "required": false,
+    "optionalApiKeyHeader": "X-Wayaroo-Key",
+    "sandboxKeyEndpoint": "https://app.wayaroo.com/api/v1/sandbox-key"
+  },
+  "b2bTiersEndpoint": "https://app.wayaroo.com/api/v1/tiers",
+  "documentationUrl": "https://wayaroo.com/ai.html",
+  "pricingUrl": "https://wayaroo.com/b2b-api.html",
+  "privacyPolicyUrl": "https://wayaroo.com/privacy.html",
+  "termsUrl": "https://wayaroo.com/terms.html",
+  "toolCount": 7,
+  "tools": [
+    {
+      "name": "find_toilets",
+      "title": "Find Public Toilets",
+      "description": "Find open public toilets near a latitude and longitude across Australia (National Public Toilet Map) and worldwide (OpenStreetMap), including opening hours and wheelchair accessibility.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          },
+          "radiusKm": {
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 50,
+            "default": 5,
+            "description": "Search radius in kilometres."
+          },
+          "wheelchairOnly": {
+            "type": "boolean",
+            "default": false,
+            "description": "Filter to wheelchair-accessible toilets only."
+          }
+        }
+      }
+    },
+    {
+      "name": "cheapest_fuel",
+      "title": "Find Cheapest Fuel Prices",
+      "description": "Find the lowest fuel prices near a location using official Australian state feeds (NSW FuelCheck, VIC Servo Saver, TAS FuelCheck, WA FuelWatch), New Zealand MBIE weekly benchmarks (CC BY 4.0), and validated driver prices with detour cost comparison.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          },
+          "fuelType": {
+            "type": "string",
+            "enum": [
+              "U91",
+              "E10",
+              "P95",
+              "P98",
+              "DSL",
+              "PDSL",
+              "LPG",
+              "ADBLUE"
+            ],
+            "default": "U91",
+            "description": "Fuel grade code."
+          },
+          "radiusKm": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Search radius in kilometres."
+          }
+        }
+      }
+    },
+    {
+      "name": "weather_now",
+      "title": "Current Weather & Air Quality",
+      "description": "Get current local weather, rain radar summary, UV index, wind speed, and air quality for any latitude and longitude.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          }
+        }
+      }
+    },
+    {
+      "name": "search_places",
+      "title": "Search Places & Transit Stops",
+      "description": "Search public transport stops, railway stations, suburbs, landmarks, and amenities using open data with optional proximity bias.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160,
+            "description": "Place or stop search query."
+          },
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Optional bias latitude."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Optional bias longitude."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 8,
+            "description": "Maximum results to return."
+          }
+        }
+      }
+    },
+    {
+      "name": "plan_trip",
+      "title": "Plan Multi-Modal Trip",
+      "description": "Plan a public transport, driving, cycling, or walking trip between two coordinates with live service times and estimated Victorian Myki or NSW Opal fares.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fromLat",
+          "fromLon",
+          "toLat",
+          "toLon"
+        ],
+        "properties": {
+          "fromLat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Origin latitude."
+          },
+          "fromLon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Origin longitude."
+          },
+          "toLat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Destination latitude."
+          },
+          "toLon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Destination longitude."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "transit",
+              "drive",
+              "walk",
+              "bike"
+            ],
+            "default": "transit",
+            "description": "Primary travel mode."
+          }
+        }
+      }
+    },
+    {
+      "name": "earthquakes_nearby",
+      "title": "Recent Earthquakes Nearby",
+      "description": "Recent earthquakes from the past 7 days near a point using Geoscience Australia Earthquakes@GA (CC BY 4.0) merged with USGS worldwide. Advisory only.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          },
+          "radius_km": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 1500,
+            "default": 300,
+            "description": "Search radius in kilometres."
+          },
+          "min_magnitude": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9,
+            "default": 0,
+            "description": "Minimum magnitude filter."
+          }
+        }
+      }
+    },
+    {
+      "name": "australia_water_and_coastline",
+      "title": "Australian Satellite Water Levels & Coastline Trends",
+      "description": "Digital Earth Australia satellite wet-surface percentages for lakes, dams and billabongs (DEA Waterbodies v3, CC BY 4.0) and 37-year shoreline erosion or growth transects (DEA Coastlines, CC BY 4.0).",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          },
+          "radius_km": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 60,
+            "default": 15,
+            "description": "Search radius in kilometres."
+          }
+        }
+      }
+    }
+  ]
+}

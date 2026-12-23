@@ -24,7 +24,7 @@
 <main>
   <header><img src="icon.svg" alt=""><a href="index.html">Wayaroo</a></header>
   <h1>Privacy</h1>
-  <p class="muted">Last updated 18 December 2026.</p>
+  <p class="muted">Last updated 23 December 2026.</p>
 
   <h2>The short version</h2>
   <p>You need no account for Wayaroo (one is optional, see Account below), and Wayaroo makes no profile of you: your trips and settings stay on your phone (unless you save a copy to an account), and the sections below say what goes to the server for each feature. Google ads in the apps can use your phone's advertising identifier only if you allow it (see Sponsored spots). In the app, the advertising is a clearly labelled <b>Sponsored</b> spot from a local business, a sponsor's name as a pin on the map of a car's screen, a Google banner in its own strip at the bottom of the screen (not on your first day with the app), one full-screen Google ad when you open the app (at most once each time the app starts, not on your first day with the app, and never while a trip runs or the phone is connected to a car's screen), and at most one more full-screen Google ad at a quiet moment (not in your first 2 days, at most one in 6 hours and 2 a day). No pop-up, banner or full-screen ad shows while you drive. The information website wayaroo.com and web browsers on app.wayaroo.com (when parked, never while driving or in the phone apps) can show Google ads (see below).</p>
@@ -127,6 +127,9 @@
 
   <h2>Who runs Wayaroo</h2>
   <p>Wayaroo is published by Ozrsym Pty Ltd, Victoria, Australia, and aims to follow the Australian Privacy Principles. People in other countries use Wayaroo too: if the law where you live gives you more rights, email support@wayaroo.com and we will act on your request. The Wayaroo server runs at a hosting company, which carries its internet traffic. No service can promise perfect security: if you find a privacy problem, tell us and we will fix it.</p>
+
+  <h2>Optional Wayaroo Pro &amp; B2B API keys</h2>
+  <p>Optional <strong>Wayaroo Pro</strong> subscriptions are handled directly by Apple App Store or Google Play Billing without creating a Wayaroo user account or storing payment card details on Wayaroo's servers. For <strong>B2B API and MCP</strong> developer keys (<code>/api/v1/*</code>, <code>/.well-known/mcp.json</code>), Wayaroo stores only a SHA-256 hash of each key, its tier label, expiry date, and aggregate daily endpoint counters — never plaintext keys, raw user IP addresses, or user GPS histories. Expanded partner links (fuel cards, EV charging, roadside assistance, toll tags, airport parking, and caravan touring gear) remain strictly hidden while driving, pass only the tapped item context when you choose to open them, show a commission notice when monetised, and count daily tap totals only.</p>
 </main>
 <script src="stores.js?v=202612111" defer></script>
 <script>(function(){try{var sp=new URLSearchParams(location.search||'');var s=sp.get('s')||sp.get('src')||sp.get('utm_source')||'website';var p=sp.get('p')||sp.get('post')||sp.get('utm_content')||sp.get('utm_campaign')||'';var r=sp.get('r')||'';var links=document.querySelectorAll('a[href^="https://app.wayaroo.com"]');for(var i=0;i<links.length;i++){try{var u=new URL(links[i].href);if(s&&!u.searchParams.has('s')&&!u.searchParams.has('utm_source'))u.searchParams.set('s',s.slice(0,24));if(p&&!u.searchParams.has('p')&&!u.searchParams.has('utm_content'))u.searchParams.set('p',p.slice(0,44));if(r&&!u.searchParams.has('r'))u.searchParams.set('r',r.slice(0,16));links[i].href=u.toString();}catch(e){}}}catch(e){}})();</script>
