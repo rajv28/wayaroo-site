@@ -1,4 +1,4 @@
-/* Wayaroo website AdSense loader with WebView guard and zero-cookie Europe (EEA/UK/CH) consent bar. */
+/* Wayaroo website AdSense loader with WebView guard, IntersectionObserver lazy viewability, and zero-cookie Europe (EEA/UK/CH) consent bar. */
 (function () {
   var CLIENT = "ca-pub-6318067996201537";
   var SLOT = "1115457180";
@@ -18,16 +18,65 @@
     /^(Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Africa\/Ceuta|Asia\/(Nicosia|Famagusta)|America\/(Cayenne|Guadeloupe|Martinique|Marigot|St_Barthelemy)|Indian\/(Reunion|Mayotte))$/.test(tz);
 
   var loaded = false;
-  function pushSlots() {
-    var slots = document.querySelectorAll("ins.adsbygoogle");
-    for (var i = 0; i < slots.length; i++) {
-      if (slots[i].dataset.wyInit) continue;
-      if (SLOT && !slots[i].getAttribute("data-ad-slot")) slots[i].setAttribute("data-ad-slot", SLOT);
-      slots[i].dataset.wyInit = "1";
-      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+  var preconnected = false;
+  function ensureAdSenseScript() {
+    if (!preconnected && document.head) {
+      preconnected = true;
+      var pc = document.createElement("link");
+      pc.rel = "preconnect";
+      pc.href = "https://pagead2.googlesyndication.com";
+      pc.crossOrigin = "anonymous";
+      document.head.appendChild(pc);
+    }
+    if (!loaded && document.head) {
+      loaded = true;
+      var s = document.createElement("script");
+      s.async = true;
+      s.crossOrigin = "anonymous";
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + CLIENT;
+      document.head.appendChild(s);
     }
   }
 
+  function pushOne(el) {
+    if (!el || el.dataset.wyInit) return;
+    if (SLOT && !el.getAttribute("data-ad-slot")) el.setAttribute("data-ad-slot", SLOT);
+    el.dataset.wyInit = "1";
+    ensureAdSenseScript();
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+  }
+
+  function pushSlots() {
+    var slots = document.querySelectorAll("ins.adsbygoogle");
+    if (!slots.length) return;
+    var vh = window.innerHeight || 900;
+    var hasIO = typeof window.IntersectionObserver === "function";
+    var io = hasIO
+      ? new window.IntersectionObserver(
+          function (entries) {
+            for (var j = 0; j < entries.length; j++) {
+              if (entries[j].isIntersecting) {
+                var t = entries[j].target;
+                io.unobserve(t);
+                pushOne(t);
+              }
+            }
+          },
+          { rootMargin: "240px 0px" }
+        )
+      : null;
+    for (var i = 0; i < slots.length; i++) {
+      var el = slots[i];
+      if (el.dataset.wyInit) continue;
+      if (SLOT && !el.getAttribute("data-ad-slot")) el.setAttribute("data-ad-slot", SLOT);
+      var rect = typeof el.getBoundingClientRect === "function" ? el.getBoundingClientRect() : null;
+      if (!io || !rect || rect.top <= vh + 240) {
+        pushOne(el);
+      } else {
+        io.observe(el);
+      }
+    }
+  }
 
   function isEditorialEligible() {
     if (/\/(about|what-is-wayaroo|cities|guides|privacy|terms|support|credits|404|get)(\.html)?$/i.test(location.pathname || "")) return false;
@@ -47,14 +96,7 @@
   function loadAds() {
     if (!isEditorialEligible()) return;
     document.documentElement.classList.add("ads-on");
-    if (!loaded) {
-      loaded = true;
-      var s = document.createElement("script");
-      s.async = true;
-      s.crossOrigin = "anonymous";
-      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + CLIENT;
-      document.head.appendChild(s);
-    }
+    ensureAdSenseScript();
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", pushSlots, { once: true });
     } else {
