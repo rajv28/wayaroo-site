@@ -1,8 +1,8 @@
 {
   "schema": "https://modelcontextprotocol.io/schemas/discovery/v1",
   "name": "wayaroo-public-mcp",
-  "title": "Wayaroo Public Transport, Fuel & Travel MCP",
-  "version": "2026.12.23",
+  "title": "Wayaroo Public Transport, Fuel, Road & Travel MCP",
+  "version": "2026.12.24",
   "publisher": "Ozrsym Pty Ltd (ABN 56 671 004 390)",
   "endpoint": "https://app.wayaroo.com/mcp",
   "transport": "streamable-http-json",
@@ -22,7 +22,7 @@
   "pricingUrl": "https://wayaroo.com/b2b-api.html",
   "privacyPolicyUrl": "https://wayaroo.com/privacy.html",
   "termsUrl": "https://wayaroo.com/terms.html",
-  "toolCount": 7,
+  "toolCount": 20,
   "tools": [
     {
       "name": "find_toilets",
@@ -53,6 +53,17 @@
             "minimum": -180,
             "maximum": 180,
             "description": "Longitude in decimal degrees."
+          },
+          "open_now": {
+            "type": "boolean",
+            "description": "Only return toilets open right now."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 8,
+            "description": "Maximum results to return."
           },
           "radiusKm": {
             "type": "number",
@@ -99,13 +110,15 @@
             "maximum": 180,
             "description": "Longitude in decimal degrees."
           },
-          "fuelType": {
+          "fuel": {
             "type": "string",
             "enum": [
               "U91",
               "E10",
               "P95",
               "P98",
+              "U95",
+              "U98",
               "DSL",
               "PDSL",
               "LPG",
@@ -114,12 +127,36 @@
             "default": "U91",
             "description": "Fuel grade code."
           },
-          "radiusKm": {
+          "fuelType": {
+            "type": "string",
+            "enum": [
+              "U91",
+              "E10",
+              "P95",
+              "P98",
+              "U95",
+              "U98",
+              "DSL",
+              "PDSL",
+              "LPG",
+              "ADBLUE"
+            ],
+            "default": "U91",
+            "description": "Alias for fuel grade code."
+          },
+          "radius_km": {
             "type": "number",
             "minimum": 1,
             "maximum": 50,
             "default": 10,
             "description": "Search radius in kilometres."
+          },
+          "radiusKm": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Alias for search radius in kilometres."
           }
         }
       }
@@ -127,7 +164,7 @@
     {
       "name": "weather_now",
       "title": "Current Weather & Air Quality",
-      "description": "Get current local weather, rain radar summary, UV index, wind speed, and air quality for any latitude and longitude.",
+      "description": "Get current local weather, rain radar summary, UV index, wind speed, and air quality (US AQI from PM2.5) for any latitude and longitude.",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
@@ -184,13 +221,25 @@
             "type": "number",
             "minimum": -90,
             "maximum": 90,
-            "description": "Optional bias latitude."
+            "description": "Latitude in decimal degrees."
           },
           "lon": {
             "type": "number",
             "minimum": -180,
             "maximum": 180,
-            "description": "Optional bias longitude."
+            "description": "Longitude in decimal degrees."
+          },
+          "near_lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "near_lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
           },
           "limit": {
             "type": "integer",
@@ -205,7 +254,7 @@
     {
       "name": "plan_trip",
       "title": "Plan Multi-Modal Trip",
-      "description": "Plan a public transport, driving, cycling, or walking trip between two coordinates with live service times and estimated Victorian Myki or NSW Opal fares.",
+      "description": "Plan a public transport, driving, cycling, or walking trip between two places or coordinates with live service times, estimated fuel cost, door-opening side hints, and VIC Myki / NSW Opal fares.",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
@@ -215,47 +264,56 @@
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "fromLat",
-          "fromLon",
-          "toLat",
-          "toLon"
-        ],
         "properties": {
+          "from": {
+            "type": "string",
+            "description": "Origin name, address or \"lat,lon\"."
+          },
+          "to": {
+            "type": "string",
+            "description": "Destination name, address or \"lat,lon\"."
+          },
           "fromLat": {
             "type": "number",
             "minimum": -90,
             "maximum": 90,
-            "description": "Origin latitude."
+            "description": "Latitude in decimal degrees."
           },
           "fromLon": {
             "type": "number",
             "minimum": -180,
             "maximum": 180,
-            "description": "Origin longitude."
+            "description": "Longitude in decimal degrees."
           },
           "toLat": {
             "type": "number",
             "minimum": -90,
             "maximum": 90,
-            "description": "Destination latitude."
+            "description": "Latitude in decimal degrees."
           },
           "toLon": {
             "type": "number",
             "minimum": -180,
             "maximum": 180,
-            "description": "Destination longitude."
+            "description": "Longitude in decimal degrees."
           },
           "mode": {
             "type": "string",
             "enum": [
+              "car",
+              "bike",
+              "foot",
               "transit",
               "drive",
-              "walk",
-              "bike"
+              "walk"
             ],
-            "default": "transit",
+            "default": "car",
             "description": "Primary travel mode."
+          },
+          "less_walk": {
+            "type": "boolean",
+            "default": false,
+            "description": "Prefer transit options with less walking (uses buses instead of long walks)."
           }
         }
       }
@@ -343,6 +401,593 @@
             "maximum": 60,
             "default": 15,
             "description": "Search radius in kilometres."
+          }
+        }
+      }
+    },
+    {
+      "name": "live_departures",
+      "title": "Live Transit Departures Nearby",
+      "description": "Next live and scheduled trains, trams, buses, and ferries departing from stops near a point (Victoria, NSW, Queensland, Adelaide, NZ and global open feeds where available), including platform, delay, and door-side hints.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          },
+          "radius_m": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 2500,
+            "default": 700,
+            "description": "Search radius in metres."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "default": 6,
+            "description": "Maximum stops to return."
+          }
+        }
+      }
+    },
+    {
+      "name": "live_vehicles_nearby",
+      "title": "Live Vehicles Moving Nearby",
+      "description": "Counts and nearest live positions of trains, trams, buses, and ferries moving right now near a point across Wayaroo live transit feeds.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          },
+          "radius_km": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 25,
+            "default": 4,
+            "description": "Search radius in kilometres."
+          },
+          "modes": {
+            "type": "string",
+            "description": "Subset of r (train), t (tram), b (bus), f (ferry). Default rtbf."
+          }
+        }
+      }
+    },
+    {
+      "name": "transit_and_road_disruptions",
+      "title": "Road Closures, Works & Disruptions",
+      "description": "Active road closures, roadworks, incidents, and transport disruptions near a point from official road authority feeds (no police data). Advisory only.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          },
+          "radius_km": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 12,
+            "description": "Search radius in kilometres."
+          }
+        }
+      }
+    },
+    {
+      "name": "park_and_ride",
+      "title": "Drive + Train (Park & Ride) Planner",
+      "description": "Find the best nearby railway station to drive to, estimate drive time plus parking buffer, and show the next connecting live train and backup departure to your destination.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "Origin place name, address or \"lat,lon\"."
+          },
+          "to": {
+            "type": "string",
+            "description": "Destination place name, address or \"lat,lon\"."
+          },
+          "buffer_min": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 5,
+            "description": "Parking and walk-to-platform buffer in minutes."
+          },
+          "arrive_by": {
+            "type": "string",
+            "description": "Optional local arrival target in HH:MM format."
+          }
+        }
+      }
+    },
+    {
+      "name": "ev_chargers_nearby",
+      "title": "EV Chargers Nearby",
+      "description": "Find public electric vehicle charging stations near a point with operator, plug types, power rating (kW), and distance from Open Charge Map and OpenStreetMap.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          },
+          "radius_km": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 40,
+            "default": 10,
+            "description": "Search radius in kilometres."
+          },
+          "min_kw": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 500,
+            "default": 0,
+            "description": "Optional minimum charger power in kW."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10,
+            "description": "Maximum chargers to return."
+          }
+        }
+      }
+    },
+    {
+      "name": "parking_nearby",
+      "title": "Car Parks & Live Bay Availability",
+      "description": "Find off-street car parks worldwide (OpenStreetMap) and live sensor parking bays where open council feeds exist (e.g. City of Melbourne).",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          },
+          "radius_km": {
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 10,
+            "default": 1.5,
+            "description": "Search radius in kilometres."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10,
+            "description": "Maximum parking spots to return."
+          }
+        }
+      }
+    },
+    {
+      "name": "community_amenities_nearby",
+      "title": "Drinking Water, Rest Areas, AEDs, Libraries & More",
+      "description": "Find everyday open-data community amenities near a point: drinking water/bottle refills, public showers, highway rest areas, campgrounds, AED defibrillators, public libraries, pharmacies, playgrounds, dog parks, BBQ/picnic areas, lookouts, phone charging points, or emergency hospitals.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon",
+          "kind"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "water",
+              "showers",
+              "rest",
+              "camping",
+              "aed",
+              "library",
+              "pharmacy",
+              "playgrounds",
+              "dogparks",
+              "picnic",
+              "lookouts",
+              "charge",
+              "services"
+            ],
+            "description": "Amenity layer to search."
+          },
+          "radius_km": {
+            "type": "number",
+            "minimum": 0.3,
+            "maximum": 25,
+            "default": 5,
+            "description": "Search radius in kilometres."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10,
+            "description": "Maximum results to return."
+          }
+        }
+      }
+    },
+    {
+      "name": "low_bridges_and_limits",
+      "title": "Low-Bridge, Weight & Length Limits",
+      "description": "Find mapped height clearance, load weight, and vehicle length limits near a point for trucks, vans, buses, and caravans (OpenStreetMap ODbL). Advisory only — always obey road signs and official permits.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          },
+          "radius_km": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 20,
+            "default": 5,
+            "description": "Search radius in kilometres."
+          },
+          "vehicle_height_m": {
+            "type": "number",
+            "minimum": 1.5,
+            "maximum": 6,
+            "description": "Optional vehicle height in metres to flag low clearances."
+          }
+        }
+      }
+    },
+    {
+      "name": "emergency_warnings_and_fires",
+      "title": "Emergency Warnings & Satellite Heat Spots",
+      "description": "Active emergency incidents (VicEmergency, NSW RFS, ACT ESA where available) and NASA satellite heat spots near a point. Advisory only — never an official warning; call 000 (AU) or your local emergency number in an emergency.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          },
+          "radius_km": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 200,
+            "default": 50,
+            "description": "Search radius in kilometres."
+          }
+        }
+      }
+    },
+    {
+      "name": "fuel_price_cycle",
+      "title": "Fuel Price Cycle Advice (Buy Now or Wait)",
+      "description": "Check whether local fuel prices are near their recent low, falling, mid-cycle, or just jumped up using official Australian state feeds.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          },
+          "fuel": {
+            "type": "string",
+            "enum": [
+              "U91",
+              "E10",
+              "U95",
+              "U98",
+              "DSL",
+              "LPG"
+            ],
+            "default": "U91",
+            "description": "Fuel grade code."
+          }
+        }
+      }
+    },
+    {
+      "name": "transit_fares",
+      "title": "Public Transport Fare Rules & Caps",
+      "description": "Get current public transport fare rules and daily caps where a point is (e.g. Victoria Myki half-price cap through 31 Dec 2026 and standard $11.40/$5.70 weekday cap + under-18s free from 1 Jan 2027, NSW Opal, Queensland 50c fares, Tasmania free buses).",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          },
+          "day": {
+            "type": "string",
+            "description": "Optional YYYY-MM-DD date to check fare rules on."
+          }
+        }
+      }
+    },
+    {
+      "name": "speed_limit_check",
+      "title": "Speed Limit & Roadworks Check",
+      "description": "Check the mapped posted speed limit, temporary roadworks speed reduction, and typical measured traffic speed at a coordinate. Advisory only — always follow posted road signs.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          },
+          "heading_deg": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 360,
+            "description": "Optional travel heading in degrees (0=north, 90=east)."
+          }
+        }
+      }
+    },
+    {
+      "name": "sky_events_and_aurora",
+      "title": "Supermoons, Eclipses, Meteor Showers & Aurora",
+      "description": "Upcoming supermoons, solar/lunar eclipses, and major meteor showers with estimated local moonrise and compass direction, plus current NOAA space-weather aurora Kp outlook. General interest only — use certified ISO 12312-2 glasses for solar eclipses.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees."
+          },
+          "window_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120,
+            "default": 30,
+            "description": "Days ahead to list sky events."
           }
         }
       }

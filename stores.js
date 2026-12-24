@@ -71,20 +71,21 @@
   document.body.insertBefore(bar, document.body.firstChild);
 })();
 
-/* Copy @Wayaroo prompt on Gemini link click (since gemini.google.com ignores ?prompt= natively without an extension). */
+/* Copy @Wayaroo prompt on Claude & Gemini link clicks (avoids external ?q= warnings in Claude and keeps Gemini clean). */
 (function () {
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('[data-copy-prompt]') : null;
     if (!a) return;
     var p = a.getAttribute('data-copy-prompt') || '';
     if (!p || !navigator.clipboard || !navigator.clipboard.writeText) return;
+    var who = a.getAttribute('data-copy-ai') || (/claude\.ai/i.test(a.href) ? 'Claude' : 'Gemini');
     navigator.clipboard.writeText(p).then(function () {
       var prev = document.getElementById('wyAiCopyToast');
       if (prev) prev.remove();
       var el = document.createElement('div');
       el.id = 'wyAiCopyToast';
       el.setAttribute('role', 'status');
-      el.textContent = 'Prompt copied — paste in Gemini & press Send';
+      el.textContent = 'Prompt copied — paste in ' + who + ' & press Send';
       el.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0f172a;color:#f8fafc;padding:10px 16px;border-radius:999px;font:600 13.5px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:9999;max-width:92vw;text-align:center';
       document.body.appendChild(el);
       setTimeout(function () { el.remove(); }, 2800);
