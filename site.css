@@ -532,11 +532,13 @@ a.webbadge b { font-size: 16px; font-weight: 650; }
 a.webbadge:hover { background: #1e293b; transform: translateY(-1px); }
 a.webbadge:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
 
-/* In-article ad containers */
-.adslot { display: none; margin: 28px 0; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
+/* In-article ad containers (keeps full horizontal width for AdSense measurement while hiding borders/label until filled) */
+.adslot { display: none; margin: 0; padding: 0; border: 0; text-align: center; min-height: 0; }
 .ads-on .adslot { display: block; }
-.adslot:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
-.adslot .adlabel { display: block; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.ads-on .adslot.is-filled, .ads-on .adslot:has(ins.adsbygoogle[data-ad-status="filled"]) { margin: 28px 0; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.adslot:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none !important; }
+.adslot .adlabel { display: none; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.adslot.is-filled .adlabel, .adslot:has(ins.adsbygoogle[data-ad-status="filled"]) .adlabel { display: block; }
 ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
 
 /* Europe zero-cookie ad consent bar */

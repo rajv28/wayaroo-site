@@ -38,10 +38,41 @@
     }
   }
 
-  function pushOne(el) {
-    if (!el || el.dataset.wyInit) return;
+  function watchFill(el) {
+    if (!el || typeof window.MutationObserver !== "function") return;
+    var host = el.closest ? el.closest(".adslot") : el.parentElement;
+    var sync = function () {
+      var st = el.getAttribute("data-ad-status");
+      if (st === "filled") {
+        if (host) {
+          host.hidden = false;
+          host.classList.add("is-filled");
+        }
+      } else if (st === "unfilled") {
+        if (host) {
+          host.classList.remove("is-filled");
+          host.hidden = true;
+        }
+      }
+    };
+    var mo = new window.MutationObserver(sync);
+    mo.observe(el, { attributes: true, attributeFilter: ["data-ad-status"] });
+    sync();
+  }
+
+  function pushOne(el, retried) {
+    if (!el || el.dataset.wyInit || el.getAttribute("data-adsbygoogle-status")) return;
     if (SLOT && !el.getAttribute("data-ad-slot")) el.setAttribute("data-ad-slot", SLOT);
+    var host = el.closest ? el.closest(".adslot") : el.parentElement;
+    var w = el.offsetWidth || (host && host.offsetWidth) || 0;
+    if (w < 120 && !retried) {
+      var retry = window.requestAnimationFrame || function (fn) { setTimeout(fn, 32); };
+      retry(function () { pushOne(el, true); });
+      return;
+    }
+    if (w < 120) return;
     el.dataset.wyInit = "1";
+    watchFill(el);
     ensureAdSenseScript();
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
   }
@@ -56,24 +87,26 @@
           function (entries) {
             for (var j = 0; j < entries.length; j++) {
               if (entries[j].isIntersecting) {
-                var t = entries[j].target;
-                io.unobserve(t);
-                pushOne(t);
+                var target = entries[j].target;
+                io.unobserve(target);
+                var ins = target.tagName === "INS" ? target : target.querySelector("ins.adsbygoogle");
+                if (ins) pushOne(ins, false);
               }
             }
           },
-          { rootMargin: "240px 0px" }
+          { rootMargin: "600px 0px" }
         )
       : null;
     for (var i = 0; i < slots.length; i++) {
       var el = slots[i];
-      if (el.dataset.wyInit) continue;
+      if (el.dataset.wyInit || el.getAttribute("data-adsbygoogle-status")) continue;
       if (SLOT && !el.getAttribute("data-ad-slot")) el.setAttribute("data-ad-slot", SLOT);
-      var rect = typeof el.getBoundingClientRect === "function" ? el.getBoundingClientRect() : null;
-      if (!io || !rect || rect.top <= vh + 240) {
-        pushOne(el);
+      var host = (el.closest && el.closest(".adslot")) || el;
+      var rect = typeof host.getBoundingClientRect === "function" ? host.getBoundingClientRect() : null;
+      if (!io || !rect || rect.top <= vh + 600) {
+        pushOne(el, false);
       } else {
-        io.observe(el);
+        io.observe(host);
       }
     }
   }
