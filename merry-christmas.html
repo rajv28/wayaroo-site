@@ -44,10 +44,7 @@
   <nav><a class="brand" href="https://wayaroo.com/"><img src="/icon.svg" alt="">Wayaroo</a></nav>
   <main class="mc-card">
     <img class="mc-img" src="/img/merry-christmas-og-2026.jpg" width="1200" height="630" alt="Merry Christmas from Wayaroo — waving beneath a golden sleigh arc over Earth">
-    <span class="mc-eyebrow">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9 12 2"/></svg>
-      Annual Santa’s Journey · Dec 24–25 Live
-    </span>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px"><span class="mc-eyebrow" id="mcEyebrow" style="margin-bottom:0"><span id="mcEyebrowText">Annual Santa’s Journey · Dec 24–25 Live</span></span><span class="mc-eyebrow" id="mcCountdown" style="margin-bottom:0;background:rgba(45,212,191,0.14);border-color:rgba(45,212,191,0.46);color:#9bf2e6;font-variant-numeric:tabular-nums" hidden></span></div>
     <h1>Merry Christmas from Wayaroo</h1>
     <p>Wishing you safe, joyful travels near and far. Track Santa’s Starlight Sleigh live across 30 world stops — or replay the full 30-stop flight anytime from Boxing Day onwards.</p>
     <div class="mc-actions">
@@ -72,6 +69,44 @@
     var u = new URL(a.href);
     src.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
     a.href = u.toString();
+  }
+})();
+</script>
+<script>
+(function () {
+  var now = Date.now();
+  var d = new Date(now);
+  var y = d.getUTCFullYear();
+  var liveStart = Date.UTC(y, 11, 23, 13, 0, 0);
+  var liveEnd = Date.UTC(y, 11, 25, 14, 0, 0);
+  var eb = document.getElementById('mcEyebrowText');
+  var cd = document.getElementById('mcCountdown');
+  var liveBtn = document.querySelector('[data-santa-link="live"]');
+  var repBtn = document.querySelector('[data-santa-link="replay"]');
+  if (now >= liveStart && now <= liveEnd) {
+    if (eb) eb.textContent = 'Annual Santa’s Journey · Dec 24–25 Live';
+    if (cd) cd.hidden = true;
+  } else if (now > liveEnd) {
+    if (eb) eb.textContent = 'Annual Santa’s Journey · Full 30-Stop Flight Replay';
+    if (cd) cd.hidden = true;
+    if (liveBtn && repBtn) {
+      liveBtn.innerHTML = liveBtn.innerHTML.replace('Track Santa', 'Replay 30-stop flight');
+      var u = new URL(liveBtn.href);
+      u.searchParams.set('replay', '1');
+      liveBtn.href = u.toString();
+    }
+  } else {
+    var ms = liveStart - now;
+    var totalMin = Math.max(1, Math.floor(ms / 60000));
+    var days = Math.floor(totalMin / 1440);
+    var hrs = Math.floor((totalMin % 1440) / 60);
+    var mins = totalMin % 60;
+    if (eb) eb.textContent = 'Annual Santa’s Journey · Preparing Sleigh';
+    if (cd) {
+      cd.textContent = days >= 2 ? 'Departs in ' + days + ' d ' + hrs + ' h' : 'Departs in ' + (days * 24 + hrs) + ' h ' + mins + ' m';
+      cd.hidden = false;
+    }
+    if (repBtn) repBtn.innerHTML = repBtn.innerHTML.replace('Replay flight', 'Replay last year’s flight');
   }
 })();
 </script>
