@@ -134,3 +134,71 @@
     if (c) setCycle(box.getAttribute('data-cycle') === 'monthly' ? 'annual' : 'monthly');
   });
 })();
+
+/* wayaroo-microfx-v1: ripple, desktop magnetic pull, 3D card hover tilt, staggered reveals & counters */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (reduce) return;
+  document.addEventListener('pointerdown', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('a.store, a.webbadge, a.aibtn, button.aibtn, .wy-upg-cta, .wy-upg-tab, button') : null;
+    if (!el || el.disabled) return;
+    var r = el.getBoundingClientRect();
+    if (r.width < 20 || r.height < 20 || r.width > 560) return;
+    if (getComputedStyle(el).position === 'static') el.classList.add('wy-ripple-host');
+    var layer = el.querySelector(':scope > .wy-ripple-layer');
+    if (!layer) { layer = document.createElement('span'); layer.className = 'wy-ripple-layer'; layer.setAttribute('aria-hidden', 'true'); el.appendChild(layer); }
+    var ink = document.createElement('span'); ink.className = 'wy-ripple';
+    var sz = Math.max(r.width, r.height) * 1.45;
+    ink.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;left:' + ((e.clientX || r.left + r.width / 2) - r.left - sz / 2) + 'px;top:' + ((e.clientY || r.top + r.height / 2) - r.top - sz / 2) + 'px';
+    layer.appendChild(ink);
+    setTimeout(function () { ink.remove(); if (!layer.childElementCount) layer.remove(); }, 580);
+  }, { passive: true });
+  if (fine) {
+    var curMag = null, curTilt = null;
+    document.addEventListener('pointermove', function (e) {
+      var mag = e.target && e.target.closest ? e.target.closest('a.store, a.webbadge, .wy-upg-cta.is-primary') : null;
+      if (curMag && curMag !== mag) { curMag.style.removeProperty('--fx-mx'); curMag.style.removeProperty('--fx-my'); curMag = null; }
+      if (mag) {
+        var mr = mag.getBoundingClientRect();
+        mag.classList.add('wy-mag');
+        mag.style.setProperty('--fx-mx', (((e.clientX - (mr.left + mr.width / 2)) / Math.max(1, mr.width / 2)) * 3).toFixed(1) + 'px');
+        mag.style.setProperty('--fx-my', (((e.clientY - (mr.top + mr.height / 2)) / Math.max(1, mr.height / 2)) * 3).toFixed(1) + 'px');
+        curMag = mag;
+      }
+      var card = e.target && e.target.closest ? e.target.closest('a.card, .wy-card') : null;
+      if (curTilt && curTilt !== card) { curTilt.style.removeProperty('--fx-rx'); curTilt.style.removeProperty('--fx-ry'); curTilt.classList.remove('wy-tilt-on'); curTilt = null; }
+      if (card) {
+        var cr = card.getBoundingClientRect();
+        var px = (e.clientX - cr.left) / Math.max(1, cr.width) - 0.5;
+        var py = (e.clientY - cr.top) / Math.max(1, cr.height) - 0.5;
+        card.classList.add('wy-tilt-on');
+        card.style.setProperty('--fx-rx', (-py * 3.8).toFixed(2) + 'deg');
+        card.style.setProperty('--fx-ry', (px * 3.8).toFixed(2) + 'deg');
+        curTilt = card;
+      }
+    }, { passive: true });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (ent) {
+        if (!ent.isIntersecting) return;
+        var el = ent.target;
+        el.classList.add('is-in');
+        if (el.hasAttribute('data-count-to')) {
+          var target = parseFloat(el.getAttribute('data-count-to') || '0');
+          var suffix = el.getAttribute('data-count-suffix') || '';
+          var t0 = performance.now();
+          var step = function (now) {
+            var p = Math.min(1, (now - t0) / 480);
+            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString() + suffix;
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+        io.unobserve(el);
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.wy-reveal, [data-count-to]').forEach(function (el) { io.observe(el); });
+  }
+})();
