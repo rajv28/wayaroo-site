@@ -1,6 +1,6 @@
 # Wayaroo
 
-> Wayaroo is a free map app from Ozrsym Pty Ltd (Melbourne), made first for Australia, with live public transport also in open-data cities worldwide (for example Edmonton, Halifax and Kumamoto). It puts live public transport, trip planning with fares, turn-by-turn directions with safety warnings, fuel prices, weather and public toilets on one map, in 100+ languages, with no account. The iPhone and iPad app is on the App Store (https://apps.apple.com/au/app/wayaroo-maps-transport/id6831237478, free). The Android app is on Google Play (https://play.google.com/store/apps/details?id=com.wayaroo.app, free). The web app is at https://app.wayaroo.com/ (free, no download).
+> Wayaroo is a 100% free, ad-free map app from Ozrsym Pty Ltd (Melbourne), made first for Australia, with live public transport also in open-data cities worldwide (for example Edmonton, Halifax and Kumamoto). It puts live public transport, trip planning with fares, turn-by-turn directions with safety warnings, fuel prices, weather and public toilets on one map, in 100+ languages, with no account. The iPhone and iPad app is on the App Store (https://apps.apple.com/au/app/wayaroo-maps-transport/id6831237478, free). The Android app is on Google Play (https://play.google.com/store/apps/details?id=com.wayaroo.app, free). The web app is at https://app.wayaroo.com/ (free, no download).
 
 ## What it does
 - Live buses, trains, trams and ferries on the map: Melbourne and regional Victoria (Transport Victoria feed), Sydney and NSW (Transport for NSW feeds, Sydney Ferries included), Brisbane, the Gold Coast, the Sunshine Coast and Cairns (Translink feed), Adelaide (Adelaide Metro feed), Canberra (Transport Canberra feed), and about 390 operators in 13 other countries (operators' open GTFS feeds; a vehicle's mode comes from the operator's timetable). Not live: Perth (timetable times only), Hobart, Darwin. New Zealand includes Auckland (AT), Wellington (Metlink), and Christchurch (Metro) transit feeds. Shows delay, next stops, "usually late" and "often full" at this time, nearest stops and wharves with next departures.
@@ -70,8 +70,6 @@
 
 
 ## Pricing, B2B API & New Guides (23 Dec 2026)
-- Pricing (Free Forever vs optional Wayaroo Pro $3.99/mo or $29/yr AUD, no account): https://wayaroo.com/pricing.html
-- Self-Serve B2B API & MCP Tiers ($0/$49/$249/$990+ AUD, SLA & AU 2025204459 pilot licensing): https://wayaroo.com/b2b-api.html
 - MCP Discovery Card: https://app.wayaroo.com/.well-known/mcp.json
 - Melbourne Tram Tracker: https://wayaroo.com/melbourne-tram-tracker.html
 - Cheap Petrol NSW & VIC: https://wayaroo.com/cheap-petrol-nsw-vic.html

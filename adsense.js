@@ -1,5 +1,7 @@
 /* Wayaroo website AdSense loader with WebView guard, IntersectionObserver lazy viewability, and zero-cookie Europe (EEA/UK/CH) consent bar. */
 (function () {
+  var ADS_RUNTIME_ON = false;
+  if (!ADS_RUNTIME_ON) return;
   var CLIENT = "ca-pub-6318067996201537";
   var SLOT = "1115457180";
   var KEY = "wy_eu_ads";

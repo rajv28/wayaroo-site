@@ -954,3 +954,5 @@ input[type="checkbox"]:checked { animation: wy-site-chk 220ms var(--fx-spring); 
   .wy-ripple, .wy-upg-cta.is-primary::after, a.webbadge.pri::after, .wy-sheen::after { display: none !important; }
   .wy-tilt-on, .wy-mag { transform: none !important; }
 }
+
+.adslot, .adslot.is-filled { display: none !important; }
