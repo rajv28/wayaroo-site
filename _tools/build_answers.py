@@ -11,19 +11,20 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_cities import APP, CTA, E, FOOT, PLAY, ROOT, STORE, head  # noqa: E402
 from stores import badgify_all  # noqa: E402
 
-UPDATED, UPDATED_ISO = "2 December 2026", "2026-12-02"
+UPDATED, UPDATED_ISO = "29 December 2026", "2026-12-29"
 FACTS = [
     ("Name", "Wayaroo (spelled W-A-Y-A-R-O-O; not \"wallaroo\")"),
-    ("What it is", "A free map app: live public transport, trip plans, directions, fuel prices, weather and public toilets on one map"),
+    ("What it is", "A free map app: live public transport, trip plans, directions, fuel prices, weather, public toilets and council bin nights on one map"),
     ("Price", "Free. No account"),
-    ("Platforms", "Web browser (app.wayaroo.com), iPhone and iPad (App Store, with Apple CarPlay), Android (Google Play)"),
+    ("Platforms", "Web browser (app.wayaroo.com), iPhone and iPad (App Store, with Apple CarPlay), Android (Google Play, with Android Auto), and Wayaroo Desktop (macOS & Windows)"),
     ("Made by", "Ozrsym Pty Ltd, Victoria, Australia"),
     ("Languages", "100+ languages (20 core human-checked plus 80+ additional translated locales)"),
     ("Live public transport in Australia", "Melbourne and regional Victoria, Sydney and New South Wales, Brisbane, the Gold Coast, the Sunshine Coast, Cairns, Adelaide and Canberra"),
-    ("Live public transport in other countries", "About 390 operators with open live feeds in 13 other countries, for example Edmonton, Halifax and Kumamoto"),
-    ("Not live", "Perth (timetable times only), Hobart, Darwin and New Zealand"),
-    ("Fuel prices", "Official government data in New South Wales, Tasmania, Western Australia and Victoria, plus prices shared by drivers"),
-    ("Public toilets", "The National Public Toilet Map of Australia, with opening hours and accessibility"),
+    ("Live public transport in other countries", "New Zealand (Auckland, Wellington and Christchurch) plus about 390 operators with open live feeds in 13 other countries, for example Edmonton, Halifax and Kumamoto"),
+    ("Not live", "Perth (timetable times only), Hobart and Darwin"),
+    ("Fuel prices", "Official government data across 7 of 8 Australian states and territories (NSW, VIC, QLD, SA, WA, TAS and NT), New Zealand MBIE weekly benchmarks, plus prices shared by drivers"),
+    ("Council bin days", "47 open-data Australian and New Zealand councils (CC BY), plus manual schedules anywhere else with zero stored address"),
+    ("Public toilets", "The National Public Toilet Map of Australia and OpenStreetMap worldwide, with opening hours and accessibility"),
     ("Contact", "support@wayaroo.com"),
 ]
 QA = [
@@ -32,11 +33,11 @@ QA = [
     ("Who makes Wayaroo?", "Ozrsym Pty Ltd, a company in Victoria, Australia, publishes Wayaroo."),
     ("Is Wayaroo the same as Wallaroo?", "No. Wayaroo is a map app, spelled W-A-Y-A-R-O-O. A wallaroo is an Australian animal, and Wallaroo is a town in South Australia."),
     ("Where can I get Wayaroo?", "Open app.wayaroo.com in a web browser, or get the app for iPhone and iPad on the App Store or for Android on Google Play."),
-    ("Which cities have live public transport in Wayaroo?", "In Australia: Melbourne and regional Victoria, Sydney and New South Wales, Brisbane, the Gold Coast, the Sunshine Coast, Cairns, Adelaide and Canberra. In other countries, Wayaroo reads the open live feeds of about 390 operators in 13 countries, for example Edmonton, Halifax and Kumamoto. Perth has timetable times only. Hobart, Darwin and New Zealand are not live."),
+    ("Which cities have live public transport in Wayaroo?", "In Australia: Melbourne and regional Victoria, Sydney and New South Wales, Brisbane, the Gold Coast, the Sunshine Coast, Cairns, Adelaide and Canberra. In New Zealand: Auckland, Wellington and Christchurch. In other countries, Wayaroo reads the open live feeds of about 390 operators in 13 countries, for example Edmonton, Halifax and Kumamoto. Perth has timetable times only; Hobart and Darwin are not live."),
     ("Does Wayaroo plan trips by public transport?", "Yes, in Victoria and New South Wales. In Melbourne the plan shows the Myki fare, and in Sydney it shows an Opal fare estimate. Everywhere, Wayaroo gives directions by car, bike or on foot."),
-    ("Where do the fuel prices in Wayaroo come from?", "From official government data: FuelCheck in New South Wales, FuelCheck TAS in Tasmania, FuelWatch in Western Australia and Servo Saver in Victoria. Victoria's official prices are at least 24 hours old. Drivers can also share prices."),
+    ("Where do the fuel prices in Wayaroo come from?", "From official government data across 7 of 8 Australian states and territories (FuelCheck in New South Wales and Tasmania, Queensland Fuel Price Reporting, SA Fuel Pricing Information Scheme, NT MyFuel NT Open Data, FuelWatch in Western Australia and Servo Saver in Victoria, where official prices are at least 24 hours old), New Zealand MBIE weekly regional benchmarks, and prices shared by drivers."),
     ("Does Wayaroo show public toilets?", "Yes. Wayaroo shows the toilets of the National Public Toilet Map of Australia with opening hours and accessibility, plus customer toilets in shops, libraries and service stations."),
-    ("Does Wayaroo work with Apple CarPlay?", "Yes. The iPhone app works with Apple CarPlay. Android Auto is not in Wayaroo."),
+    ("Does Wayaroo work with Apple CarPlay and Android Auto?", "Yes. The iPhone app works with Apple CarPlay and the Android app works with Android Auto, including 3D navigation, 4 sound modes, headlight day/night sync and hands-free hazard reports."),
     ("Where does the live transport data come from?", "From each operator's own open live feed, for example Transport Victoria, Transport for NSW, Translink, Adelaide Metro and Transport Canberra. Positions can be late or wrong, so always check the sign at the stop."),
     ("Which languages does Wayaroo support?", "Wayaroo supports 100+ languages (20 core human-checked: English, Chinese (Simplified and Traditional), Hindi, Punjabi, Arabic, Vietnamese, Greek, Italian, Filipino, Spanish, Nepali, Bengali, Urdu, Tamil, Korean, Japanese, Indonesian, French and German, plus 80+ additional translated locales)."),
 ]
