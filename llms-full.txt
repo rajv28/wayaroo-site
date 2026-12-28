@@ -13,16 +13,16 @@
 - Parking: car parks near you anywhere in Australia (OpenStreetMap); Melbourne CBD street bays live (free or taken, since when, and the sign's rule now); New South Wales Park&Ride car parks with about how many spaces are free now (Transport for NSW, an estimate)
 - EV chargers: power (kW), plug types, number of charging points and price where known; a filter for fast (50 kW+) or ultra-fast (150 kW+) chargers and for the car's plug (CCS, CHAdeMO, Type 2, Type 1, Tesla/NACS); chargers along the route in navigation. Sources: Victorian Government (DEECA), Open Charge Map (open-licence providers only), OpenStreetMap. Chargers for e-bikes, scooters and boats are left out.
 - Emergency layer: warnings and incidents in Victoria (VicEmergency), fire incidents in New South Wales (NSW Rural Fire Service), incidents in the ACT (Emergency Services Agency) and bushfire warnings and incidents in Queensland (Queensland Fire Department), each with its source and the time it was updated. Wayaroo is not an official warning service; the agencies' own channels are.
-- Public toilets across Australia (National Public Toilet Map) with hours and accessibility, plus customer toilets in shops, libraries and servos.
-- Bin day: automatic kerbside rubbish, recycling, FOGO/garden and glass bin-night schedules across 47 CC BY Australian and New Zealand councils (VIC, NSW, QLD, SA, WA, TAS, ACT and NZ), with public-holiday +1 day and early -1 day shifts, windy & extreme-heat FOGO alerts, `.ics` and 1-tap 4-week plain-text schedule sharing, and manual setup anywhere else — with zero stored address.
+- Public toilets, drinking water, public showers, post offices and 24/7 parcel lockers across Australia (National Public Toilet Map & OpenStreetMap), plus customer toilets in shops, libraries and servos.
+- Bin day: automatic kerbside rubbish, recycling, FOGO/garden and glass bin-night schedules across 50 CC BY Australian and New Zealand councils (VIC, NSW, QLD, SA, WA, TAS, ACT and NZ), with public-holiday +1 day and early -1 day shifts, windy, heavy-rain & extreme-heat FOGO alerts, `.ics` and 1-tap 4-week plain-text schedule sharing, and manual setup anywhere else — with zero stored address.
 - Weather and air quality on the map (NOAA GFS), today's forecast, UV and clothing advice.
 - Move (Profile → Move): records walks, runs and bike rides with the phone's GPS (distance, time, pace or speed, climb, calories), per-kilometre splits, best efforts (400 m to marathon running, 5 to 100 km riding), weekly goals, weeks in a row, an estimate of fitness, fatigue and form, a voice for each kilometre, a height chart, 3D replay, a picture to share and GPX export. No account; activities stay on the phone.
 - Budget (Profile → Budget): payments typed in by hand or a bank statement file (CSV) sorted into categories, monthly budgets, regular payments and subscriptions with the next date, the bills due before the next pay and an estimate of what is left to spend. No bank login; transactions stay on the phone. Estimates, not financial advice.
 - Family & friends map: a private group of up to 12 people, joined with a six-letter code or a link; members who choose to share show on each other's map; no account, no chat; positions are held in memory for two hours at most. Also "Share my trip" (a live link until arrival) and "Share this bus" (an adult on a school bus shares the bus's position).
 - Space and Earth: satellites and space stations live (ISS, Tiangong, the brightest satellites, Starlink; CelesTrak data); "Leave Earth" (the Sun, planets and Moon at their real positions for the date, spacecraft, asteroids passing Earth, nearest stars, the Milky Way, neighbouring galaxies); "Other worlds" (NASA maps of the Moon, Mars and ten more worlds, with the Mars rovers' positions); a one-minute flight from space to your street; "Dive here" (down to the real sea-floor depth); aurora chance and tonight's sky; "Live Earth" (volcanoes, storms, large fires and icebergs from NASA EONET); satellite fire heat spots of the last 24 hours (NASA FIRMS); earthquakes of the past week (USGS).
 - Safety: "Emergency help" (the right emergency number for the country, the address or plus code to read out, the nearest defibrillator and hospital); thunderstorm asthma risk in Victoria (1 October to 31 December); community hazard reports confirmed by other drivers.
-- Also: Apple CarPlay and Android Auto (4 sound modes, headlight day/night sync, OEM instrument-cluster HUD support, smooth route tracking, and hands-free hazard reports); Wayaroo Desktop (macOS Universal & Windows x64/ARM64); beach wave-energy and rip-hazard guidance with patrolled Surf Life Saving Club flag car-park routing and offline Beach 000 card; a red-light wait estimate from earlier waits; freeway electronic signs in Melbourne; road camera pictures (New South Wales, London, Finland, British Columbia, Hong Kong); radio stations of the listener's own country; bike-share docks where systems publish open data; area profiles from the ABS Census; drinking water and public showers; an automatic parked-car marker and timer; a fuel price alert; "Flight view" for your own flight with no signal; ordered multi-mode travel priorities (#1, #2, #3...) and conditional "If -> Do" smart rules; and self-hosted 3D buildings with solar roof shading across 11 Australian and New Zealand cities (Melbourne, Sydney, Brisbane, Perth, Adelaide, Canberra, Hobart, Darwin, Auckland, Wellington, Christchurch) plus https://app.wayaroo.com/world3d.html.
-- 105 languages at 100% key coverage (100+ languages — 20 core human-checked languages: en, zh, zh-Hant, hi, pa, ar, vi, el, it, fil, es, ne, bn, ur, ta, ko, ja, id, fr, de, plus 84 additional translated locales with full right-to-left script support).
+- Also: Apple CarPlay and Android Auto (4 sound modes, headlight day/night sync, OEM instrument-cluster HUD support, smooth route tracking, and hands-free hazard reports); live ship positions (AIS) and tides; Wayaroo Desktop (macOS Universal & Windows x64/ARM64); a red-light wait estimate from earlier waits; freeway electronic signs in Melbourne; road camera pictures (New South Wales, London, Finland, British Columbia, Hong Kong); radio stations of the listener's own country; bike-share docks where systems publish open data; area profiles from the ABS Census; drinking water and public showers; an automatic parked-car marker and timer; a fuel price alert; "Flight view" for your own flight with no signal; ordered multi-mode travel priorities (#1, #2, #3...) and conditional "If -> Do" smart rules; and self-hosted 3D buildings with solar roof shading across 11 Australian and New Zealand cities (Melbourne, Sydney, Brisbane, Perth, Adelaide, Canberra, Hobart, Darwin, Auckland, Wellington, Christchurch) plus a free CesiumJS + MapLibre hybrid 3D globe (https://app.wayaroo.com/world3d.html).
+- 105 languages at 100% key coverage (100+ languages — 428,849 verified non-English strings across 104 native locales + English; 20 core human-checked languages: en, zh, zh-Hant, hi, pa, ar, vi, el, it, fil, es, ne, bn, ur, ta, ko, ja, id, fr, de, plus 84 additional translated locales with full right-to-left script support).
 
 ## Pages
 - [Home](https://wayaroo.com/)
@@ -47,12 +47,36 @@
 - Any phone or computer: https://app.wayaroo.com/ in the browser (free, no account).
 - Android: [Wayaroo: Live Transit & Maps on Google Play](https://play.google.com/store/apps/details?id=com.wayaroo.app) (free).
 
+## Comparisons
+- [PTV App Alternative for Melbourne](https://wayaroo.com/compare/ptv-app-alternative-melbourne) — live Metro, V/Line, trams, buses and multimodal planning vs the official PTV app (use PTV directly for Myki top-ups).
+- [Truck & Caravan Bridge Clearance GPS (Australia)](https://wayaroo.com/compare/truck-caravan-bridge-clearance-gps-australia) — tall-vehicle clearances, CarPlay/Android Auto, fuel and EV stops vs paid truck GPS subscriptions.
+- [Fuel Price & Traffic Signal Countdown App](https://wayaroo.com/compare/fuel-price-and-traffic-signal-countdown-app) — fuel prices, EV chargers and Australian Patent Application AU 2025204459 signal countdown advisory (VIC official fuel >= 24 h old).
+- [Speed Camera, School Zone & Fuel App (Australia)](https://wayaroo.com/compare/speed-camera-school-zone-and-fuel-app-australia/) — speed camera & school zone alerts, corridor HUD, on-device camera pass log, and fuel checks.
+
+## AI Connector (MCP)
+- Read-only MCP server for Claude, ChatGPT, Gemini and other AI assistants: https://app.wayaroo.com/mcp (`POST /mcp`, Streamable HTTP, JSON).
+- 20 tools: find_toilets, cheapest_fuel, fuel_price_cycle, weather_now, search_places, plan_trip, park_and_ride, live_departures, live_vehicles_nearby, transit_fares, transit_and_road_disruptions, ev_chargers_nearby, parking_nearby, community_amenities_nearby, low_bridges_and_limits, speed_limit_check, emergency_warnings_and_fires, earthquakes_nearby, australia_water_and_coastline, sky_events_and_aurora. Nothing about the person is stored.
+
 ## Facts
 - Name: Wayaroo, spelled W-A-Y-A-R-O-O. It is not "wallaroo" (an Australian animal, and the town of Wallaroo in South Australia). Website: https://wayaroo.com/
 - Publisher: Ozrsym Pty Ltd, Victoria, Australia. Contact: support@wayaroo.com
 - Price: free. No account. Settings stay on the phone.
 - No pop-ups or banners while driving or navigating.
 - Every data source is credited and used under a commercial-friendly licence.
+
+- New Zealand commuter guides: https://wayaroo.com/auckland.html (AT HOP), https://wayaroo.com/wellington.html (Metlink Snapper), https://wayaroo.com/christchurch.html (Metrocard)
+- Official social channels: Facebook https://www.facebook.com/wayaroo1/ · YouTube https://www.youtube.com/@wayarooapp · LinkedIn https://www.linkedin.com/company/wayaroo · X https://x.com/wayaroo · TikTok https://www.tiktok.com/@app.wayaroo.com · Reddit https://www.reddit.com/user/Wayaroo/
+- Native desktop apps (macOS Universal & Windows x64/ARM64): https://app.wayaroo.com/desktop.html
+- Offline 72-hour household readiness & rally-point guide: https://wayaroo.com/local-readiness-checklist/
+
+
+## Pricing, B2B API & New Guides (23 Dec 2026)
+- MCP Discovery Card: https://app.wayaroo.com/.well-known/mcp.json
+- Melbourne Tram Tracker: https://wayaroo.com/melbourne-tram-tracker.html
+- Cheap Petrol NSW & VIC: https://wayaroo.com/cheap-petrol-nsw-vic.html
+- Wayaroo vs Wallaroo (disambiguation & Desktop v1.11.0): https://wayaroo.com/wayaroo-vs-wallaroo.html
+- International Students (100+ languages): https://wayaroo.com/international-students-australia-transport.html
+- Rideshare & Delivery Drivers (Fuel + ATO logbook + zero driving ads): https://wayaroo.com/rideshare-delivery-driver-fuel-logbook.html
 
 ## Questions and answers
 
@@ -103,19 +127,8 @@ Wayaroo supports 100+ languages (20 core human-checked: English, Chinese (Simpli
 - Live public transport in other countries: New Zealand (Auckland, Wellington and Christchurch) plus about 390 operators with open live feeds in 13 other countries, for example Edmonton, Halifax and Kumamoto
 - Not live: Perth (timetable times only), Hobart and Darwin
 - Fuel prices: Official government data across 7 of 8 Australian states and territories (NSW, VIC, QLD, SA, WA, TAS and NT), New Zealand MBIE weekly benchmarks, plus prices shared by drivers
-- Council bin days: 47 open-data Australian and New Zealand councils (CC BY), plus manual schedules anywhere else with zero stored address
+- Council bin days: 50 open-data Australian and New Zealand councils (CC BY), plus manual schedules anywhere else with zero stored address
 - Public toilets: The National Public Toilet Map of Australia and OpenStreetMap worldwide, with opening hours and accessibility
 - Contact: support@wayaroo.com
 
 Updated 29 December 2026. Source page: https://wayaroo.com/what-is-wayaroo.html
-
-
-## Pricing, B2B API & New Guides (23 Dec 2026)
-- 100% free & ad-free features overview (no account required): https://wayaroo.com/everything.html
-- Free MCP setup guide (20 read-only tools for ChatGPT, Claude & Gemini): https://wayaroo.com/ai.html
-- MCP Discovery Card: https://app.wayaroo.com/.well-known/mcp.json
-- Melbourne Tram Tracker: https://wayaroo.com/melbourne-tram-tracker.html
-- Cheap Petrol NSW & VIC: https://wayaroo.com/cheap-petrol-nsw-vic.html
-- Wayaroo vs Wallaroo (disambiguation & Desktop v1.11.0): https://wayaroo.com/wayaroo-vs-wallaroo.html
-- International Students (100+ languages): https://wayaroo.com/international-students-australia-transport.html
-- Rideshare & Delivery Drivers (Fuel + ATO logbook + zero driving ads): https://wayaroo.com/rideshare-delivery-driver-fuel-logbook.html
