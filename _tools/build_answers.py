@@ -23,7 +23,7 @@ FACTS = [
     ("Live public transport in other countries", "New Zealand (Auckland, Wellington and Christchurch) plus about 390 operators with open live feeds in 13 other countries, for example Edmonton, Halifax and Kumamoto"),
     ("Not live", "Perth (timetable times only), Hobart and Darwin"),
     ("Fuel prices", "Official government data across 7 of 8 Australian states and territories (NSW, VIC, QLD, SA, WA, TAS and NT), New Zealand MBIE weekly benchmarks, plus prices shared by drivers"),
-    ("Council bin days", "118 open-data Australian, New Zealand and Canadian councils (CC BY / OGL / CC0), plus manual schedules anywhere else with zero stored address"),
+    ("Council bin days", "120 open-data Australian, New Zealand and Canadian councils (CC BY / OGL / CC0), plus manual schedules anywhere else with zero stored address"),
     ("Public toilets", "The National Public Toilet Map of Australia and OpenStreetMap worldwide, with opening hours and accessibility"),
     ("Contact", "support@wayaroo.com"),
 ]
