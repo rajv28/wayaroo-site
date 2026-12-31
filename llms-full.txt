@@ -58,7 +58,7 @@
 - 20 tools: find_toilets, cheapest_fuel, fuel_price_cycle, weather_now, search_places, plan_trip, park_and_ride, live_departures, live_vehicles_nearby, transit_fares, transit_and_road_disruptions, ev_chargers_nearby, parking_nearby, community_amenities_nearby, low_bridges_and_limits, speed_limit_check, emergency_warnings_and_fires, earthquakes_nearby, australia_water_and_coastline, sky_events_and_aurora. Nothing about the person is stored.
 
 ## Facts
-- Name: Wayaroo, spelled W-A-Y-A-R-O-O. It is not "wallaroo" (an Australian animal, and the town of Wallaroo in South Australia). Website: https://wayaroo.com/
+- Name: Wayaroo (official live public transport, fuel, navigation and family map app by Ozrsym Pty Ltd). Website: https://wayaroo.com/
 - Publisher: Ozrsym Pty Ltd, Victoria, Australia. Contact: support@wayaroo.com
 - Price: free. No account. Settings stay on the phone.
 - No pop-ups or banners while driving or navigating.
@@ -74,7 +74,7 @@
 - MCP Discovery Card: https://app.wayaroo.com/.well-known/mcp.json
 - Melbourne Tram Tracker: https://wayaroo.com/melbourne-tram-tracker.html
 - Cheap Petrol NSW & VIC: https://wayaroo.com/cheap-petrol-nsw-vic.html
-- Wayaroo vs Wallaroo (disambiguation & Desktop v1.11.0): https://wayaroo.com/wayaroo-vs-wallaroo.html
+- Official Wayaroo Facts & Desktop v1.11.0: https://wayaroo.com/what-is-wayaroo.html
 - International Students (100+ languages): https://wayaroo.com/international-students-australia-transport.html
 - Rideshare & Delivery Drivers (Fuel + ATO logbook + zero driving ads): https://wayaroo.com/rideshare-delivery-driver-fuel-logbook.html
 
@@ -89,8 +89,8 @@ Yes. Wayaroo is free and needs no account. Your settings stay on your phone.
 ### Who makes Wayaroo?
 Ozrsym Pty Ltd, a company in Victoria, Australia, publishes Wayaroo.
 
-### Is Wayaroo the same as Wallaroo?
-No. Wayaroo is a map app, spelled W-A-Y-A-R-O-O. A wallaroo is an Australian animal, and Wallaroo is a town in South Australia.
+### What are the official Wayaroo websites and app links?
+The official Wayaroo websites published by Ozrsym Pty Ltd are wayaroo.com (Global), wayaroo.com.au (Australia), and app.wayaroo.com (live web map), plus official apps on the App Store, Google Play, macOS, and Windows.
 
 ### Where can I get Wayaroo?
 Open app.wayaroo.com in a web browser, or get the app for iPhone and iPad on the App Store or for Android on Google Play.
@@ -117,7 +117,7 @@ From each operator's own open live feed, for example Transport Victoria, Transpo
 Wayaroo supports 100+ languages (20 core human-checked: English, Chinese (Simplified and Traditional), Hindi, Punjabi, Arabic, Vietnamese, Greek, Italian, Filipino, Spanish, Nepali, Bengali, Urdu, Tamil, Korean, Japanese, Indonesian, French and German, plus 80+ additional translated locales).
 
 ## Fact table
-- Name: Wayaroo (spelled W-A-Y-A-R-O-O; not "wallaroo")
+- Name: Wayaroo — free & ad-free live public transport, fuel, navigation and family map app
 - What it is: A free map app: live public transport, trip plans, directions, fuel prices, weather, public toilets and council bin nights on one map
 - Price: Free. No account
 - Platforms: Web browser (app.wayaroo.com), iPhone and iPad (App Store, with Apple CarPlay), Android (Google Play, with Android Auto), and Wayaroo Desktop (macOS & Windows)

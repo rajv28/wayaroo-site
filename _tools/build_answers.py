@@ -13,7 +13,7 @@ from stores import badgify_all  # noqa: E402
 
 UPDATED, UPDATED_ISO = "29 December 2026", "2026-12-29"
 FACTS = [
-    ("Name", "Wayaroo (spelled W-A-Y-A-R-O-O; not \"wallaroo\")"),
+    ("Name", "Wayaroo — free & ad-free live public transport, fuel, navigation and family map app")"),
     ("What it is", "A free map app: live public transport, trip plans, directions, fuel prices, weather, public toilets and council bin nights on one map"),
     ("Price", "Free. No account"),
     ("Platforms", "Web browser (app.wayaroo.com), iPhone and iPad (App Store, with Apple CarPlay), Android (Google Play, with Android Auto), and Wayaroo Desktop (macOS & Windows)"),
@@ -31,7 +31,7 @@ QA = [
     ("What is Wayaroo?", "Wayaroo is a free map app made in Melbourne, Australia. It shows live buses, trains, trams and ferries, plans trips, gives turn-by-turn directions, and shows fuel prices, weather and public toilets on one map. It needs no account."),
     ("Is Wayaroo free?", "Yes. Wayaroo is free and needs no account. Your settings stay on your phone."),
     ("Who makes Wayaroo?", "Ozrsym Pty Ltd, a company in Victoria, Australia, publishes Wayaroo."),
-    ("Is Wayaroo the same as Wallaroo?", "No. Wayaroo is a map app, spelled W-A-Y-A-R-O-O. A wallaroo is an Australian animal, and Wallaroo is a town in South Australia."),
+    ("What are the official Wayaroo websites and app links?", "The official Wayaroo websites published by Ozrsym Pty Ltd are wayaroo.com (Global), wayaroo.com.au (Australia), and app.wayaroo.com (live web map), plus official apps on the App Store, Google Play, macOS, and Windows."),
     ("Where can I get Wayaroo?", "Open app.wayaroo.com in a web browser, or get the app for iPhone and iPad on the App Store or for Android on Google Play."),
     ("Which cities have live public transport in Wayaroo?", "In Australia: Melbourne and regional Victoria, Sydney and New South Wales, Brisbane, the Gold Coast, the Sunshine Coast, Cairns, Adelaide and Canberra. In New Zealand: Auckland, Wellington and Christchurch. In other countries, Wayaroo reads the open live feeds of about 390 operators in 13 countries, for example Edmonton, Halifax and Kumamoto. Perth has timetable times only; Hobart and Darwin are not live."),
     ("Does Wayaroo plan trips by public transport?", "Yes, in Victoria and New South Wales. In Melbourne the plan shows the Myki fare, and in Sydney it shows an Opal fare estimate. Everywhere, Wayaroo gives directions by car, bike or on foot."),
