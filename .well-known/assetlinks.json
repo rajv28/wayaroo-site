@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.wayaroo.app",
+      "sha256_cert_fingerprints": [
+        "FA:C6:8B:7C:C8:90:88:9C:A1:03:00:31:3E:DC:E0:C0:6D:C5:54:00:F1:F7:F5:EF:8B:F1:EE:60:DA:D0:73:5F"
+      ]
+    }
+  }
+]
